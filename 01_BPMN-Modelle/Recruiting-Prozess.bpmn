@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0ca43p9" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.52.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:collaboration id="Collaboration_Recruiting">
+    <bpmn:extensionElements />
+    <bpmn:participant id="Participant_02wqukk" name="Recruiting-Prozess" processRef="Process_Recruiting" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Recruiting" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_07u3gnk">
+      <bpmn:lane id="Lane_1psixox" name="Bewerber">
+        <bpmn:flowNodeRef>StartEvent_Bewerbung</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1m86vjc" name="HR-Mitarbeiter">
+        <bpmn:flowNodeRef>Task_EignungPruefen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1k5mk35</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_EinladungVersenden</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_GespraechEntscheidung</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_142pviw</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_05n056a" name="System/RPA">
+        <bpmn:flowNodeRef>Gateway_0au5b08</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Absage</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RpaVertragErstellen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_1fn5f98</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_VollstaendigkeitPruefen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_0a0nlmx</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_Bewerbung" name="Bewerbung eingereicht" camunda:formRef="start_recruiting" camunda:formRefBinding="latest">
+      <bpmn:outgoing>Flow_1aebbes</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_1aebbes" sourceRef="StartEvent_Bewerbung" targetRef="Task_VollstaendigkeitPruefen" />
+    <bpmn:sequenceFlow id="Flow_0opgiu4" sourceRef="Task_VollstaendigkeitPruefen" targetRef="Task_EignungPruefen" />
+    <bpmn:userTask id="Task_EignungPruefen" name="Fachliche Eignung und Personalbedarf prüfen" camunda:formRef="form_eignung_pruefen" camunda:formRefBinding="latest" camunda:candidateGroups="hr">
+      <bpmn:incoming>Flow_0opgiu4</bpmn:incoming>
+      <bpmn:outgoing>Flow_09by773</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_1k5mk35" name="Geeignet und Bedarf vorhanden?">
+      <bpmn:incoming>Flow_09by773</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ehcx51</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0eueu82</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_09by773" sourceRef="Task_EignungPruefen" targetRef="Gateway_1k5mk35" />
+    <bpmn:sequenceFlow id="Flow_0ehcx51" name="Nein" sourceRef="Gateway_1k5mk35" targetRef="Gateway_0au5b08">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${geeignet == false}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0eueu82" name="Ja" sourceRef="Gateway_1k5mk35" targetRef="Task_EinladungVersenden">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${geeignet == true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0fmpzpz" sourceRef="Task_Absage" targetRef="Event_0a0nlmx" />
+    <bpmn:userTask id="Task_EinladungVersenden" name="Einladung&#10; zum Bewerbungsgespräch versenden" camunda:candidateGroups="hr">
+      <bpmn:incoming>Flow_0eueu82</bpmn:incoming>
+      <bpmn:outgoing>Flow_0dox3sz</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_0dox3sz" sourceRef="Task_EinladungVersenden" targetRef="Task_GespraechEntscheidung" />
+    <bpmn:userTask id="Task_GespraechEntscheidung" name="Bewerbungs-gespräch führen &#38; Entscheidung eintragen" camunda:formRef="form_einstellungsentscheidung" camunda:formRefBinding="latest" camunda:candidateGroups="hr">
+      <bpmn:incoming>Flow_0dox3sz</bpmn:incoming>
+      <bpmn:outgoing>Flow_0b5z0ui</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_142pviw" name="Bewerber einstellen?">
+      <bpmn:incoming>Flow_0b5z0ui</bpmn:incoming>
+      <bpmn:outgoing>Flow_10j1za0</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0umyrde</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_0b5z0ui" sourceRef="Task_GespraechEntscheidung" targetRef="Gateway_142pviw" />
+    <bpmn:sequenceFlow id="Flow_10j1za0" name="Nein" sourceRef="Gateway_142pviw" targetRef="Gateway_0au5b08">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${einstellen == false}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0umyrde" name="Ja" sourceRef="Gateway_142pviw" targetRef="Task_RpaVertragErstellen">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${einstellen == true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1r88tnh" sourceRef="Task_RpaVertragErstellen" targetRef="Event_1fn5f98" />
+    <bpmn:exclusiveGateway id="Gateway_0au5b08">
+      <bpmn:incoming>Flow_0ehcx51</bpmn:incoming>
+      <bpmn:incoming>Flow_10j1za0</bpmn:incoming>
+      <bpmn:outgoing>Flow_0xapvwz</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_0xapvwz" sourceRef="Gateway_0au5b08" targetRef="Task_Absage" />
+    <bpmn:serviceTask id="Task_Absage" name="Absage per Mail versenden" camunda:type="external" camunda:topic="send-rejection-mail">
+      <bpmn:incoming>Flow_0xapvwz</bpmn:incoming>
+      <bpmn:outgoing>Flow_0fmpzpz</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_RpaVertragErstellen" name="Daten in Mitarbeiterliste übernehmen &#38; Arbeitsvertrag erstellen" camunda:type="external" camunda:topic="rpa-create-contract">
+      <bpmn:incoming>Flow_0umyrde</bpmn:incoming>
+      <bpmn:outgoing>Flow_1r88tnh</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Event_1fn5f98" name="Mitarbeiter eingestellt">
+      <bpmn:incoming>Flow_1r88tnh</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Task_VollstaendigkeitPruefen" name="Vollständigkeit der Angaben prüfen" camunda:type="external" camunda:topic="check-application-completeness">
+      <bpmn:incoming>Flow_1aebbes</bpmn:incoming>
+      <bpmn:outgoing>Flow_0opgiu4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Event_0a0nlmx" name="Bewerbung abgelehnt">
+      <bpmn:incoming>Flow_0fmpzpz</bpmn:incoming>
+    </bpmn:endEvent>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_Recruiting">
+      <bpmndi:BPMNShape id="Participant_02wqukk_di" bpmnElement="Participant_02wqukk" isHorizontal="true">
+        <dc:Bounds x="155" y="82" width="1403" height="630" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_05n056a_di" bpmnElement="Lane_05n056a" isHorizontal="true">
+        <dc:Bounds x="185" y="530" width="1373" height="182" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1m86vjc_di" bpmnElement="Lane_1m86vjc" isHorizontal="true">
+        <dc:Bounds x="185" y="310" width="1373" height="220" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1psixox_di" bpmnElement="Lane_1psixox" isHorizontal="true">
+        <dc:Bounds x="185" y="82" width="1373" height="228" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1v03eaa_di" bpmnElement="StartEvent_Bewerbung">
+        <dc:Bounds x="242" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="232" y="144.5" width="56" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1iyjo7b_di" bpmnElement="Task_EignungPruefen">
+        <dc:Bounds x="360" y="380" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1k5mk35_di" bpmnElement="Gateway_1k5mk35" isMarkerVisible="true">
+        <dc:Bounds x="515" y="395" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="506" y="345" width="67" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_13yofog_di" bpmnElement="Task_EinladungVersenden">
+        <dc:Bounds x="620" y="380" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0pgfun7_di" bpmnElement="Task_GespraechEntscheidung">
+        <dc:Bounds x="780" y="380" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_142pviw_di" bpmnElement="Gateway_142pviw" isMarkerVisible="true">
+        <dc:Bounds x="945" y="395" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="943" y="357.5" width="53" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0au5b08_di" bpmnElement="Gateway_0au5b08" isMarkerVisible="true">
+        <dc:Bounds x="945" y="595" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_10sd0ej_di" bpmnElement="Task_Absage">
+        <dc:Bounds x="1040" y="580" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0igvyaa_di" bpmnElement="Task_RpaVertragErstellen">
+        <dc:Bounds x="1290" y="580" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1fn5f98_di" bpmnElement="Event_1fn5f98">
+        <dc:Bounds x="1442" y="602" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1434" y="645" width="52" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_11bk840_di" bpmnElement="Task_VollstaendigkeitPruefen">
+        <dc:Bounds x="230" y="580" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0a0nlmx_di" bpmnElement="Event_0a0nlmx">
+        <dc:Bounds x="1192" y="602" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1182" y="645" width="56" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1aebbes_di" bpmnElement="Flow_1aebbes">
+        <di:waypoint x="260" y="218" />
+        <di:waypoint x="260" y="580" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0opgiu4_di" bpmnElement="Flow_0opgiu4">
+        <di:waypoint x="310" y="580" />
+        <di:waypoint x="310" y="420" />
+        <di:waypoint x="360" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_09by773_di" bpmnElement="Flow_09by773">
+        <di:waypoint x="460" y="420" />
+        <di:waypoint x="515" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ehcx51_di" bpmnElement="Flow_0ehcx51">
+        <di:waypoint x="540" y="445" />
+        <di:waypoint x="540" y="620" />
+        <di:waypoint x="945" y="620" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="734" y="602" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0eueu82_di" bpmnElement="Flow_0eueu82">
+        <di:waypoint x="565" y="420" />
+        <di:waypoint x="620" y="420" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="587" y="402" width="12" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0fmpzpz_di" bpmnElement="Flow_0fmpzpz">
+        <di:waypoint x="1140" y="620" />
+        <di:waypoint x="1192" y="620" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0dox3sz_di" bpmnElement="Flow_0dox3sz">
+        <di:waypoint x="720" y="420" />
+        <di:waypoint x="780" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0b5z0ui_di" bpmnElement="Flow_0b5z0ui">
+        <di:waypoint x="880" y="420" />
+        <di:waypoint x="945" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10j1za0_di" bpmnElement="Flow_10j1za0">
+        <di:waypoint x="970" y="445" />
+        <di:waypoint x="970" y="595" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="974" y="497.5" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0umyrde_di" bpmnElement="Flow_0umyrde">
+        <di:waypoint x="995" y="420" />
+        <di:waypoint x="1340" y="420" />
+        <di:waypoint x="1340" y="580" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1162" y="402" width="12" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1r88tnh_di" bpmnElement="Flow_1r88tnh">
+        <di:waypoint x="1390" y="620" />
+        <di:waypoint x="1442" y="620" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0xapvwz_di" bpmnElement="Flow_0xapvwz">
+        <di:waypoint x="995" y="620" />
+        <di:waypoint x="1040" y="620" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
