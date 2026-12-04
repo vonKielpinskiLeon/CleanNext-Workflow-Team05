@@ -1,0 +1,60 @@
+{
+  "components": [
+    {
+      "text": "# Ergebnisdokumentation & Kundenrückmeldung",
+      "type": "text",
+      "layout": { "row": "Row_a01", "columns": null },
+      "id": "Field_a01"
+    },
+    {
+      "label": "Geschäftskunde",
+      "type": "textfield",
+      "layout": { "row": "Row_a02", "columns": 8 },
+      "id": "Field_a02",
+      "key": "kundenName",
+      "readonly": true
+    },
+    {
+      "label": "E-Mail-Adresse",
+      "type": "textfield",
+      "layout": { "row": "Row_a02", "columns": 8 },
+      "id": "Field_a03",
+      "key": "kundenEmail",
+      "readonly": true
+    },
+    {
+      "label": "Mitteilung / Ablehnungsbegründung an den Kunden",
+      "type": "textarea",
+      "layout": { "row": "Row_a04", "columns": null },
+      "id": "Field_a05",
+      "key": "ergebnisMitteilung"
+    },
+    {
+      "label": "Interne Abschlussdokumentation",
+      "type": "textarea",
+      "layout": { "row": "Row_a05", "columns": null },
+      "id": "Field_a06",
+      "key": "abschlussNotiz"
+    },
+    {
+      "label": "Kunde wurde über das Ergebnis informiert",
+      "type": "checkbox",
+      "layout": { "row": "Row_a06", "columns": null },
+      "id": "Field_a07",
+      "key": "kundeInformiert"
+    },
+    {
+      "label": "Servicefall abschließen",
+      "action": "submit",
+      "type": "button",
+      "layout": { "row": "Row_a07", "columns": null },
+      "id": "Field_a08"
+    }
+  ],
+  "type": "default",
+  "id": "form_service_abschluss",
+  "exporter": { "name": "Camunda Modeler", "version": "5.52.0" },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

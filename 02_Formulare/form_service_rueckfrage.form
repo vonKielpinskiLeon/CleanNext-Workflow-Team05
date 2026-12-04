@@ -1,0 +1,68 @@
+{
+  "components": [
+    {
+      "text": "# Kundenrückfrage prüfen & beantworten",
+      "type": "text",
+      "layout": { "row": "Row_r01", "columns": null },
+      "id": "Field_r01"
+    },
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": { "row": "Row_r02", "columns": 8 },
+      "id": "Field_r02",
+      "key": "auftragsNummer",
+      "readonly": true
+    },
+    {
+      "label": "Geschäftskunde",
+      "type": "textfield",
+      "layout": { "row": "Row_r02", "columns": 8 },
+      "id": "Field_r03",
+      "key": "kundenName",
+      "readonly": true
+    },
+    {
+      "label": "Rückfrage des Kunden",
+      "type": "textarea",
+      "layout": { "row": "Row_r03", "columns": null },
+      "id": "Field_r04",
+      "key": "beschreibung",
+      "readonly": true
+    },
+    {
+      "label": "Interner Klärungsbedarf mit Reinigungsteam/Einsatzplanung erforderlich",
+      "type": "checkbox",
+      "layout": { "row": "Row_r04", "columns": null },
+      "id": "Field_r05",
+      "key": "klaerungsbedarf"
+    },
+    {
+      "label": "Interne Rückmeldung aus Fachabteilung",
+      "type": "textarea",
+      "layout": { "row": "Row_r05", "columns": null },
+      "id": "Field_r06",
+      "key": "interneKlaerungNotiz"
+    },
+    {
+      "label": "Ausformulierte Antwort für den Kunden",
+      "type": "textarea",
+      "layout": { "row": "Row_r06", "columns": null },
+      "id": "Field_r07",
+      "key": "kundenAntwort"
+    },
+    {
+      "label": "Bearbeitung abschließen",
+      "action": "submit",
+      "type": "button",
+      "layout": { "row": "Row_r07", "columns": null },
+      "id": "Field_r08"
+    }
+  ],
+  "type": "default",
+  "id": "form_service_rueckfrage",
+  "exporter": { "name": "Camunda Modeler", "version": "5.52.0" },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

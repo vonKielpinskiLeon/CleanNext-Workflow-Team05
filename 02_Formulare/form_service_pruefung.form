@@ -1,0 +1,66 @@
+{
+  "components": [
+    {
+      "text": "# Servicefall prüfen & Auftrag zuordnen",
+      "type": "text",
+      "layout": { "row": "Row_p01", "columns": null },
+      "id": "Field_p01"
+    },
+    {
+      "label": "Geschäftskunde",
+      "type": "textfield",
+      "layout": { "row": "Row_p02", "columns": 8 },
+      "id": "Field_p02",
+      "key": "kundenName",
+      "readonly": true
+    },
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": { "row": "Row_p02", "columns": 8 },
+      "id": "Field_p03",
+      "key": "auftragsNummer",
+      "readonly": true
+    },
+    {
+      "label": "Gemeldetes Anliegen",
+      "type": "textarea",
+      "layout": { "row": "Row_p03", "columns": null },
+      "id": "Field_p04",
+      "key": "beschreibung",
+      "readonly": true
+    },
+    {
+      "label": "Alle erforderlichen Angaben sind vollständig",
+      "type": "checkbox",
+      "layout": { "row": "Row_p04", "columns": null },
+      "id": "Field_p05",
+      "key": "angabenVollstaendig"
+    },
+    {
+      "label": "Klassifizierte Art des Anliegens",
+      "values": [
+        { "label": "Rückfrage", "value": "Rueckfrage" },
+        { "label": "Nachreinigung", "value": "Nachreinigung" },
+        { "label": "Rückerstattung", "value": "Rueckerstattung" }
+      ],
+      "type": "select",
+      "layout": { "row": "Row_p05", "columns": null },
+      "id": "Field_p06",
+      "key": "anliegenArt"
+    },
+    {
+      "label": "Prüfung speichern",
+      "action": "submit",
+      "type": "button",
+      "layout": { "row": "Row_p06", "columns": null },
+      "id": "Field_p07"
+    }
+  ],
+  "type": "default",
+  "id": "form_service_pruefung",
+  "exporter": { "name": "Camunda Modeler", "version": "5.52.0" },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

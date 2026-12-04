@@ -1,0 +1,105 @@
+{
+  "components": [
+    {
+      "text": "# Nachreinigung prüfen, terminieren & abnehmen",
+      "type": "text",
+      "layout": {
+        "row": "Row_nr01",
+        "columns": null
+      },
+      "id": "Field_nr01"
+    },
+    {
+      "label": "Geschäftskunde",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_nr02",
+        "columns": 8
+      },
+      "id": "Field_nr02",
+      "key": "kundenName",
+      "readonly": true
+    },
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_nr02",
+        "columns": 8
+      },
+      "id": "Field_nr03",
+      "key": "auftragsNummer",
+      "readonly": true
+    },
+    {
+      "label": "Reklamierter Mangel",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_nr03",
+        "columns": null
+      },
+      "id": "Field_nr04",
+      "key": "beschreibung",
+      "readonly": true
+    },
+    {
+      "label": "Reklamation / Mangel ist berechtigt",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_nr04",
+        "columns": 8
+      },
+      "id": "Field_nr05",
+      "key": "anliegenBerechtigt"
+    },
+    {
+      "label": "Nachreinigung operativ möglich",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_nr04",
+        "columns": 8
+      },
+      "id": "Field_nr06",
+      "key": "nachreinigungMoeglich"
+    },
+    {
+      "label": "Geplanter Nachreinigungstermin (Einsatzplanung)",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_nr05",
+        "columns": null
+      },
+      "id": "Field_nr07",
+      "key": "nachreinigungTermin"
+    },
+    {
+      "label": "Nachreinigung erfolgreich abgenommen",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_nr06",
+        "columns": null
+      },
+      "id": "Field_nr08",
+      "key": "nachreinigungErfolgreich"
+    },
+    {
+      "label": "Status speichern",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_nr07",
+        "columns": null
+      },
+      "id": "Field_nr09"
+    }
+  ],
+  "type": "default",
+  "id": "form_service_nachreinigung",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

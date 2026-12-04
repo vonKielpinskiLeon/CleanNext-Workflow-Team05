@@ -1,0 +1,124 @@
+{
+  "components": [
+    {
+      "text": "# Serviceanfrage einreichen",
+      "type": "text",
+      "layout": {
+        "row": "Row_s01",
+        "columns": null
+      },
+      "id": "Field_s01"
+    },
+    {
+      "label": "Unternehmensname (Geschäftskunde)",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_s02",
+        "columns": 8
+      },
+      "id": "Field_s02",
+      "key": "kundenName",
+      "validate": {
+        "required": false
+      }
+    },
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_s02",
+        "columns": 8
+      },
+      "id": "Field_s03",
+      "key": "auftragsNummer",
+      "validate": {
+        "required": false
+      }
+    },
+    {
+      "label": "E-Mail-Adresse",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_s03",
+        "columns": 8
+      },
+      "id": "Field_s04",
+      "key": "kundenEmail",
+      "validate": {
+        "required": false
+      }
+    },
+    {
+      "label": "Einsatzdatum der Reinigung",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_s03",
+        "columns": 8
+      },
+      "id": "Field_s05",
+      "key": "einsatzDatum",
+      "validate": {
+        "required": false
+      }
+    },
+    {
+      "label": "Art des Anliegens",
+      "values": [
+        {
+          "label": "Rückfrage zum Auftrag",
+          "value": "Rueckfrage"
+        },
+        {
+          "label": "Nachreinigung anfordern",
+          "value": "Nachreinigung"
+        },
+        {
+          "label": "Rückerstattung beantragen",
+          "value": "Rueckerstattung"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_s04",
+        "columns": null
+      },
+      "id": "Field_s06",
+      "key": "anliegenArt",
+      "validate": {
+        "required": false
+      }
+    },
+    {
+      "label": "Beschreibung des Anliegens / Mangels",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_s05",
+        "columns": null
+      },
+      "id": "Field_s07",
+      "key": "beschreibung",
+      "validate": {
+        "required": false
+      }
+    },
+    {
+      "label": "Serviceanfrage absenden",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_s06",
+        "columns": null
+      },
+      "id": "Field_s08"
+    }
+  ],
+  "type": "default",
+  "id": "start_service",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

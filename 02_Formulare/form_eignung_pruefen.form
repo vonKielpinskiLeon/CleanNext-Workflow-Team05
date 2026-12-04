@@ -1,0 +1,150 @@
+{
+  "components": [
+    {
+      "text": "# Bewerbungsprüfung (HR)",
+      "type": "text",
+      "layout": {
+        "row": "Row_0mga26u",
+        "columns": null
+      },
+      "id": "Field_14ku843"
+    },
+    {
+      "label": "Vor- und Nachname",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0qskpwc",
+        "columns": 8
+      },
+      "id": "Field_1dp8w0y",
+      "key": "bewerberName",
+      "readonly": true
+    },
+    {
+      "label": "Gewünschte Position",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0qskpwc",
+        "columns": 8
+      },
+      "id": "Field_1gigd4k",
+      "key": "textfield_mslr6g",
+      "readonly": true
+    },
+    {
+      "label": "E-Mail-Adresse",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_05jfh9q",
+        "columns": 8
+      },
+      "id": "Field_0kccqvq",
+      "key": "email",
+      "readonly": true
+    },
+    {
+      "label": "Telefonnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_05jfh9q",
+        "columns": 8
+      },
+      "id": "Field_0dzd2uo",
+      "key": "telefon",
+      "readonly": true
+    },
+    {
+      "label": "Zeitliche Verfügbarkeit",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1t84xkq",
+        "columns": 8
+      },
+      "id": "Field_01tr5v5",
+      "key": "verfuegbarkeit",
+      "readonly": true
+    },
+    {
+      "label": "Berufserfahrung in Jahren",
+      "type": "number",
+      "layout": {
+        "row": "Row_1t84xkq",
+        "columns": 8
+      },
+      "id": "Field_1n9jwfs",
+      "key": "erfahrungsjahre",
+      "readonly": true
+    },
+    {
+      "label": "Technische Vorkenntnisse mit Reinigungsrobotern",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_018mw5t",
+        "columns": 8
+      },
+      "id": "Field_00rxbw1",
+      "key": "roboterKenntnisse",
+      "readonly": true
+    },
+    {
+      "label": "Führerschein vorhanden",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_018mw5t",
+        "columns": 8
+      },
+      "id": "Field_1dw45ha",
+      "key": "fuehrerschein",
+      "readonly": true
+    },
+    {
+      "label": "Bewerber ist fachlich geeignet und aktueller Personalbedarf besteht",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_0zz67vl",
+        "columns": null
+      },
+      "id": "Field_0mpl25j",
+      "key": "geeignet"
+    },
+    {
+      "label": "Terminvorschlag für Bewerbungsgespräch (falls geeignet)",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_04rrrpe",
+        "columns": null
+      },
+      "id": "Field_1li00qk",
+      "key": "gespraechTermin"
+    },
+    {
+      "label": "Interne Notiz / Begründung",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_19hnqs5",
+        "columns": null
+      },
+      "id": "Field_0f29p1a",
+      "key": "hrNotiz"
+    },
+    {
+      "label": "Prüfung abschließen",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_0u4r68a",
+        "columns": null
+      },
+      "id": "Field_0u4ysfm"
+    }
+  ],
+  "type": "default",
+  "id": "form_eignung_pruefen",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

@@ -1,0 +1,86 @@
+{
+  "components": [
+    {
+      "text": "# Einladung zum Bewerbungsgespräch versenden",
+      "type": "text",
+      "layout": {
+        "row": "Row_1n3as55",
+        "columns": null
+      },
+      "id": "Field_1pjpb97"
+    },
+    {
+      "label": "Vor-und Nachname",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1chwfqf",
+        "columns": null
+      },
+      "id": "Field_1wowlzg",
+      "key": "bewerberName",
+      "readonly": true
+    },
+    {
+      "label": "E-Mail-Adresse",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0yozq7y",
+        "columns": null
+      },
+      "id": "Field_07ff00c",
+      "key": "email",
+      "readonly": true
+    },
+    {
+      "label": "Telefonnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0vzkujz",
+        "columns": null
+      },
+      "id": "Field_0rrt46q",
+      "key": "telefon",
+      "readonly": true
+    },
+    {
+      "label": "Vorgeschlagener Gesprächstermin",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1qs9c7u",
+        "columns": null
+      },
+      "id": "Field_09vvomj",
+      "key": "gespraechTermin",
+      "readonly": true
+    },
+    {
+      "label": "Einladung wurde an den Bewerber versendet",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_1owrwcg",
+        "columns": null
+      },
+      "id": "Field_18uv1bz",
+      "key": "einladungVersendet"
+    },
+    {
+      "label": "Bestätigen",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_0hqink0",
+        "columns": null
+      },
+      "id": "Field_06es9et"
+    }
+  ],
+  "type": "default",
+  "id": "form_einladung_versenden",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

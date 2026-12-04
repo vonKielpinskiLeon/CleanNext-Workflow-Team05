@@ -1,0 +1,117 @@
+{
+  "components": [
+    {
+      "text": "# Einstellungsentscheidung nach Bewerbungsgespräch",
+      "type": "text",
+      "layout": {
+        "row": "Row_021l29y",
+        "columns": null
+      },
+      "id": "Field_1ojxh50"
+    },
+    {
+      "label": "Vor- und Nachname",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_15muqco",
+        "columns": 8
+      },
+      "id": "Field_1ia1lre",
+      "key": "bewerberName",
+      "readonly": true
+    },
+    {
+      "label": "E-Mail-Adresse",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_15muqco",
+        "columns": 8
+      },
+      "id": "Field_1ndtly9",
+      "key": "email",
+      "readonly": true
+    },
+    {
+      "label": "Gewünschte Position",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1tz8b2c",
+        "columns": 8
+      },
+      "id": "Field_0swioaw",
+      "key": "position",
+      "readonly": true
+    },
+    {
+      "label": "Zeitliche Verfügbarkeit",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_0e96rtg",
+        "columns": 8
+      },
+      "id": "Field_0ek1802",
+      "key": "verfuegbarkeit",
+      "readonly": true
+    },
+    {
+      "label": "Notiz aus der Vorprüfung",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_0e96rtg",
+        "columns": 8
+      },
+      "id": "Field_1d6ef7c",
+      "key": "hrNotiz",
+      "readonly": true
+    },
+    {
+      "label": "Bewerber einstellen (Zusage)",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_0lu2yzr",
+        "columns": null
+      },
+      "id": "Field_0vybm0e",
+      "key": "einstellen"
+    },
+    {
+      "label": "Geplantes Eintrittsdatum",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0rtjrfg",
+        "columns": null
+      },
+      "id": "Field_1ysk0ny",
+      "key": "eintrittsdatum"
+    },
+    {
+      "label": "Vereinbarter Stundenlohn",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_14t3349",
+        "columns": null
+      },
+      "id": "Field_1qqj7ay",
+      "key": "verguetung"
+    },
+    {
+      "label": "Entscheidung speichern",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_0ot0jbe",
+        "columns": null
+      },
+      "id": "Field_0dr5u9a"
+    }
+  ],
+  "type": "default",
+  "id": "form_einstellungsentscheidung",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

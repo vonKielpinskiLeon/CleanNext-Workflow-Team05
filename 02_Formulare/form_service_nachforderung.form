@@ -1,0 +1,74 @@
+{
+  "components": [
+    {
+      "text": "# Fehlende Informationen beim Kunden anfordern",
+      "type": "text",
+      "layout": {
+        "row": "Row_n01",
+        "columns": null
+      },
+      "id": "Field_n01"
+    },
+    {
+      "label": "Geschäftskunde",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_n02",
+        "columns": 8
+      },
+      "id": "Field_n02",
+      "key": "kundenName",
+      "readonly": true
+    },
+    {
+      "label": "E-Mail-Adresse",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_n02",
+        "columns": 8
+      },
+      "id": "Field_n03",
+      "key": "kundenEmail",
+      "readonly": true
+    },
+    {
+      "label": "Welche Angaben fehlen?",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_n03",
+        "columns": null
+      },
+      "id": "Field_n04",
+      "key": "nachforderungText"
+    },
+    {
+      "label": "Anforderung an Kunden versendet",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_n04",
+        "columns": null
+      },
+      "id": "Field_n05",
+      "key": "nachforderungGesendet"
+    },
+    {
+      "label": "Bestätigen",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_n05",
+        "columns": null
+      },
+      "id": "Field_n06"
+    }
+  ],
+  "type": "default",
+  "id": "form_service_nachforderung",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}
