@@ -3,7 +3,7 @@
 
 ## 1. Technischer Stack & Versionen
 
-- **Workflow-Engine:** Camunda Platform Run 7.24.0
+- **Workflow-Engine:** Camunda Platform Run 7.23.0
 - **Modellierungstool:** Camunda Modeler 5.52.0
 - **Java-Umgebung:** OpenJDK 25.0.2 LTS (Hinweis: Teammitglieder nutzen mind. Java 17+)
 - **REST-Services / Worker:** Node.js v26.12.0
