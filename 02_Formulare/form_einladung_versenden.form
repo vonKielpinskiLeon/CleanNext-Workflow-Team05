@@ -1,7 +1,7 @@
 {
   "components": [
     {
-      "text": "# Einladung zum Bewerbungsgespräch versenden",
+      "text": "# Einladung zum Bewerbungsgespräch versenden\nBitte versenden Sie die Einladung mit den unten stehenden Kontaktdaten und dem Terminvorschlag an den Bewerber und bestätigen Sie den Versand.",
       "type": "text",
       "layout": {
         "row": "Row_1n3as55",
@@ -81,6 +81,6 @@
     "version": "5.52.0"
   },
   "executionPlatform": "Camunda Platform",
-  "executionPlatformVersion": "7.24.0",
+  "executionPlatformVersion": "7.23.0",
   "schemaVersion": 19
 }

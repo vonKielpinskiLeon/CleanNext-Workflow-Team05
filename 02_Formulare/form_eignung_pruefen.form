@@ -1,7 +1,7 @@
 {
   "components": [
     {
-      "text": "# Bewerbungsprüfung (HR)",
+      "text": "# Bewerbungsprüfung (HR)\nBitte prüfen Sie die übermittelten Bewerberdaten auf fachliche Eignung sowie den aktuellen Personalbedarf und hinterlegen Sie bei Zusage einen Terminvorschlag.",
       "type": "text",
       "layout": {
         "row": "Row_0mga26u",
@@ -28,7 +28,7 @@
         "columns": 8
       },
       "id": "Field_1gigd4k",
-      "key": "textfield_mslr6g",
+      "key": "gewuenschtePosition",
       "readonly": true
     },
     {
@@ -145,6 +145,6 @@
     "version": "5.52.0"
   },
   "executionPlatform": "Camunda Platform",
-  "executionPlatformVersion": "7.24.0",
+  "executionPlatformVersion": "7.23.0",
   "schemaVersion": 19
 }

@@ -1,7 +1,7 @@
 {
   "components": [
     {
-      "text": "# Einstellungsentscheidung nach Bewerbungsgespräch",
+      "text": "# Einstellungsentscheidung nach Bewerbungsgespräch\nBitte dokumentieren Sie das Ergebnis des Vorstellungsgesprächs und legen Sie fest, ob der Bewerber eingestellt wird.",
       "type": "text",
       "layout": {
         "row": "Row_021l29y",
@@ -39,7 +39,7 @@
         "columns": 8
       },
       "id": "Field_0swioaw",
-      "key": "position",
+      "key": "gewuenschtePosition",
       "readonly": true
     },
     {
@@ -112,6 +112,6 @@
     "version": "5.52.0"
   },
   "executionPlatform": "Camunda Platform",
-  "executionPlatformVersion": "7.24.0",
+  "executionPlatformVersion": "7.23.0",
   "schemaVersion": 19
 }

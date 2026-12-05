@@ -1,0 +1,165 @@
+{
+  "components": [
+    {
+      "text": "# Bewerbung einreichen\nBitte füllen Sie alle Pflichtfelder aus, um Ihre Bewerbung bei CleanNext einzureichen.",
+      "type": "text",
+      "layout": {
+        "row": "Row_Header",
+        "columns": null
+      },
+      "id": "Field_Header"
+    },
+    {
+      "label": "Vor- und Nachname",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1",
+        "columns": null
+      },
+      "id": "Field_Name",
+      "key": "bewerberName",
+      "validate": {
+        "required": true,
+        "maxLength": 100
+      }
+    },
+    {
+      "label": "E-Mail-Adresse",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_2",
+        "columns": 8
+      },
+      "id": "Field_Email",
+      "key": "email",
+      "validate": {
+        "required": true,
+        "validationType": "email"
+      }
+    },
+    {
+      "label": "Telefonnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_2",
+        "columns": 8
+      },
+      "id": "Field_Telefon",
+      "key": "telefon",
+      "validate": {
+        "required": true,
+        "validationType": "phone"
+      }
+    },
+    {
+      "label": "Gewünschte Position",
+      "values": [
+        {
+          "label": "Reinigungskraft",
+          "value": "Reinigungskraft"
+        },
+        {
+          "label": "Roboter-Operator",
+          "value": "Roboter-Operator"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_3",
+        "columns": null
+      },
+      "id": "Field_Position",
+      "key": "gewuenschtePosition",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Zeitliche Verfügbarkeit (Arbeitsumfang, Arbeitstage, Einsatzzeiten)",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_4",
+        "columns": null
+      },
+      "id": "Field_Verfuegbarkeit",
+      "key": "verfuegbarkeit",
+      "validate": {
+        "required": true,
+        "maxLength": 500
+      }
+    },
+    {
+      "label": "Berufserfahrung in Jahren",
+      "type": "number",
+      "layout": {
+        "row": "Row_5",
+        "columns": 8
+      },
+      "id": "Field_Erfahrung",
+      "key": "erfahrungsjahre",
+      "validate": {
+        "required": true,
+        "min": 0,
+        "max": 50
+      }
+    },
+    {
+      "label": "Technische Vorkenntnisse im Umgang mit Reinigungsrobotern",
+      "values": [
+        {
+          "label": "Keine",
+          "value": "Keine"
+        },
+        {
+          "label": "Grundkenntnisse",
+          "value": "Grundkenntnisse"
+        },
+        {
+          "label": "Vorhanden",
+          "value": "Vorhanden"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_5",
+        "columns": 8
+      },
+      "id": "Field_Vorkenntnisse",
+      "key": "roboterKenntnisse",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Führerschein vorhanden",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_6",
+        "columns": 8
+      },
+      "id": "Field_Fuehrerschein",
+      "key": "fuehrerschein",
+      "defaultValue": false
+    },
+    {
+      "label": "Test-Platzhalter: Angaben vollständig",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_6",
+        "columns": 8
+      },
+      "id": "Field_Vollstaendig",
+      "key": "vollstaendig",
+      "defaultValue": true
+    }
+  ],
+  "type": "default",
+  "id": "form_start_recruiting",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.23.0",
+  "schemaVersion": 19
+}
