@@ -82,7 +82,10 @@
         "columns": null
       },
       "id": "Field_1ysk0ny",
-      "key": "eintrittsdatum"
+      "key": "eintrittsdatum",
+      "validate": {
+        "required": true
+      }
     },
     {
       "label": "Vereinbarter Stundenlohn",
@@ -92,7 +95,10 @@
         "columns": null
       },
       "id": "Field_1qqj7ay",
-      "key": "verguetung"
+      "key": "verguetung",
+      "validate": {
+        "required": true
+      }
     },
     {
       "label": "Entscheidung speichern",
