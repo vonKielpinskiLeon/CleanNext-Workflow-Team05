@@ -1,0 +1,6 @@
+{
+  "Name": "RPA_Bot3_Recruiting",
+  "ProjectType": "Process",
+  "Description": "Leerer Prozess",
+  "MainFile": "Main.xaml"
+}
