@@ -114,7 +114,7 @@
       <bpmn:outgoing>Flow_0ehshg0</bpmn:outgoing>
       <bpmn:outgoing>Flow_1px75dq</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:userTask id="Activity_1xlqy7t" name="Anliegen begründet ablehnen">
+    <bpmn:userTask id="Activity_1xlqy7t" name="Anliegen begründet ablehnen" camunda:formRef="form_service_abschluss" camunda:formRefBinding="latest">
       <bpmn:incoming>Flow_0ehshg0</bpmn:incoming>
       <bpmn:outgoing>Flow_1srnlmg</bpmn:outgoing>
     </bpmn:userTask>
@@ -244,7 +244,7 @@
       <bpmn:outgoing>Flow_18ceeqd</bpmn:outgoing>
       <bpmn:outgoing>Flow_0yvecth</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:userTask id="Activity_1s7ruma" name="Rückerstattung begründet ablehnen">
+    <bpmn:userTask id="Activity_1s7ruma" name="Rückerstattung begründet ablehnen" camunda:formRef="form_service_abschluss" camunda:formRefBinding="latest">
       <bpmn:incoming>Flow_0lukq74</bpmn:incoming>
       <bpmn:outgoing>Flow_07p7chk</bpmn:outgoing>
     </bpmn:userTask>
