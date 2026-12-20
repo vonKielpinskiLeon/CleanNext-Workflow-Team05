@@ -1,0 +1,159 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_08dx2wk",
+        "columns": null
+      },
+      "id": "Field_0q5182x",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Anzahl Reinigungskräfte",
+      "type": "number",
+      "layout": {
+        "row": "Row_1wxjtwp",
+        "columns": null
+      },
+      "id": "Field_1fwkva8",
+      "key": "anzahlReinigungskraefte",
+      "validate": {
+        "required": true,
+        "min": "1",
+        "max": "100"
+      },
+      "description": "Geben Sie die Anzahl der einzuplanenden Mitarbeitenden an."
+    },
+    {
+      "label": "Einsatzbereich",
+      "values": [
+        {
+          "label": "Bodenreinigung",
+          "value": "bodenreinigung"
+        },
+        {
+          "label": "Fenster-/Glasreinigung",
+          "value": "fensterUndGlasreinigung"
+        },
+        {
+          "label": "Oberflächenreinigung",
+          "value": "oberflaechenreinigung"
+        },
+        {
+          "label": "Sanitärreinigung",
+          "value": "sanitaerreinigung"
+        }
+      ],
+      "type": "checklist",
+      "layout": {
+        "row": "Row_007xkkt",
+        "columns": null
+      },
+      "id": "Field_0ojwr2o",
+      "key": "einsatzbereich",
+      "description": "Wählen Sie die Reinigungsleistungen aus, für die Mitarbeitende eingeplant werden."
+    },
+    {
+      "label": "Mitarbeitende auswählen",
+      "values": [
+        {
+          "label": "Mitarbeiter 1",
+          "value": "mitarbeiter1"
+        },
+        {
+          "label": "Mitarbeiter 2",
+          "value": "mitarbeiter2"
+        },
+        {
+          "label": "Mitarbeiter 3",
+          "value": "mitarbeiter3"
+        }
+      ],
+      "type": "checklist",
+      "layout": {
+        "row": "Row_0iazudt",
+        "columns": null
+      },
+      "id": "Field_0qa14s2",
+      "key": "mitarbeitendeAuswaehlen",
+      "validate": {
+        "required": true
+      },
+      "description": "Wählen Sie die Mitarbeitenden aus, die dem Auftrag zugewiesen werden."
+    },
+    {
+      "subtype": "datetime",
+      "dateLabel": "Einsatzbeginn",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_1jkpba5",
+        "columns": null
+      },
+      "id": "Field_0e7xyso",
+      "key": "einsatzbeginn",
+      "timeLabel": "Time",
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 15,
+      "validate": {
+        "required": true
+      },
+      "description": "\tGeben Sie den geplanten Beginn des Personaleinsatzes an."
+    },
+    {
+      "subtype": "datetime",
+      "dateLabel": "Einsatzende",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_1pt14uc",
+        "columns": null
+      },
+      "id": "Field_0c5nv0w",
+      "key": "einsatzende",
+      "timeLabel": "Time",
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 15,
+      "use24h": false,
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie das geplante Ende des Personaleinsatzes an."
+    },
+    {
+      "label": "Bemerkungen",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1aetufk",
+        "columns": null
+      },
+      "id": "Field_0k5fje5",
+      "key": "bemerkungen",
+      "validate": {
+        "required": false
+      }
+    },
+    {
+      "label": "Einsatzplanung speichern",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_1luz2me",
+        "columns": null
+      },
+      "id": "Field_1vzkv0f"
+    }
+  ],
+  "type": "default",
+  "id": "reinigungskraefte_einplanen",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

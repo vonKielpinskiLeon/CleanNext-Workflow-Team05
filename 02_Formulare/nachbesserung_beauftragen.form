@@ -1,0 +1,136 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0h5znlh",
+        "columns": null
+      },
+      "id": "Field_1f39pgl",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Nachbesserungsbereich",
+      "values": [
+        {
+          "label": "Bodenreinigung",
+          "value": "bodenreinigung"
+        },
+        {
+          "label": "Fenster-/Glasreinigung",
+          "value": "fensterUndGlasreinigung"
+        },
+        {
+          "label": "Oberflächenreinigung",
+          "value": "oberflaechenreinigung"
+        },
+        {
+          "label": "Sanitärreinigung",
+          "value": "sanitaerreinigung"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_1h4cny7",
+        "columns": null
+      },
+      "id": "Field_02e23ja",
+      "key": "nachbesserungsbereich",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie an, in welchem Bereich die Nachbesserung durchgeführt werden soll."
+    },
+    {
+      "label": "Zugewiesene Mitarbeitende",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_0yue3f1",
+        "columns": null
+      },
+      "id": "Field_0mrv1vu",
+      "key": "zugewieseneMitarbeitende",
+      "validate": {
+        "required": true
+      },
+      "description": "Tragen Sie die Namen oder Kennungen der für die Nachbesserung verantwortlichen Mitarbeitenden ein."
+    },
+    {
+      "label": "Roboter erforderlich",
+      "values": [
+        {
+          "label": "Ja",
+          "value": "ja"
+        },
+        {
+          "label": "Nein",
+          "value": "nein"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0rai1ny",
+        "columns": null
+      },
+      "id": "Field_1mxbtmq",
+      "key": "roboterErforderlich",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "subtype": "datetime",
+      "dateLabel": "Nachbesserungstermin",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_1k4ehrt",
+        "columns": null
+      },
+      "id": "Field_1u8algg",
+      "key": "nachbesserungstermin",
+      "validate": {
+        "required": true
+      },
+      "timeLabel": "Time",
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 15,
+      "description": "Geben Sie den geplanten Termin für die Nachbesserung an."
+    },
+    {
+      "label": "Arbeitsanweisung",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_07whu8v",
+        "columns": null
+      },
+      "id": "Field_05bh9qk",
+      "key": "arbeitsanweisung",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Nachbesserung beauftragen",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_121yoot",
+        "columns": null
+      },
+      "id": "Field_1bpp3qd"
+    }
+  ],
+  "type": "default",
+  "id": "nachbesserung_beauftragen",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

@@ -1,0 +1,134 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0j7lvu5",
+        "columns": null
+      },
+      "id": "Field_0s66tz5",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Anzahl Reinigungskräfte",
+      "type": "number",
+      "layout": {
+        "row": "Row_1fyzy09",
+        "columns": null
+      },
+      "id": "Field_03f1utn",
+      "key": "anzahlReinigungskraefte",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie die Anzahl der für den Auftrag eingeplanten Mitarbeitenden an."
+    },
+    {
+      "label": "Zugeordnete Mitarbeitende",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_0qauocj",
+        "columns": null
+      },
+      "id": "Field_059h09m",
+      "key": "zugeordneteMitarbeitende",
+      "validate": {
+        "required": false
+      }
+    },
+    {
+      "label": "Anzahl Reinigungsroboter",
+      "type": "number",
+      "layout": {
+        "row": "Row_1gz69tv",
+        "columns": null
+      },
+      "id": "Field_1gs9qub",
+      "key": "anzahlReinigungsroboter",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie die Anzahl der für den Auftrag eingeplanten Roboter an."
+    },
+    {
+      "label": "Zugeordnete Reinigungsroboter",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_01oopsm",
+        "columns": null
+      },
+      "id": "Field_15s323a",
+      "key": "zugeordneteReinigungsroboter"
+    },
+    {
+      "subtype": "datetime",
+      "dateLabel": "Geplanter Einsatzbeginn",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_1estruc",
+        "columns": null
+      },
+      "id": "Field_1hq3pgd",
+      "key": "geplanterEinsatzbeginn",
+      "validate": {
+        "required": true
+      },
+      "timeLabel": "Time",
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 15,
+      "description": "Geben Sie an, wann die Reinigungsarbeiten beginnen sollen."
+    },
+    {
+      "subtype": "datetime",
+      "dateLabel": "Geplantes Einsatzende",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_0aekmr7",
+        "columns": null
+      },
+      "id": "Field_0tgb7kj",
+      "key": "geplantesEinsatzende",
+      "validate": {
+        "required": true
+      },
+      "timeLabel": "Time",
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 15,
+      "description": "Geben Sie an, wann die Reinigungsarbeiten voraussichtlich enden."
+    },
+    {
+      "label": "Planungsnotizen",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_19gxfom",
+        "columns": null
+      },
+      "id": "Field_0h927wz",
+      "key": "planungsnotizen",
+      "description": "Tragen Sie wichtige Hinweise für die Durchführung des Einsatzes ein."
+    },
+    {
+      "label": "Planung speichern",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_1dr4p7v",
+        "columns": null
+      },
+      "id": "Field_0lsxl4y"
+    }
+  ],
+  "type": "default",
+  "id": "einsatz_planen",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

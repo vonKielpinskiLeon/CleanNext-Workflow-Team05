@@ -1,0 +1,193 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0rft47k",
+        "columns": null
+      },
+      "id": "Field_150lqg7",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Nachbesserungsbereich",
+      "values": [
+        {
+          "label": "Bodenreinigung",
+          "value": "bodenreinigung"
+        },
+        {
+          "label": "Fenster-/Glasreinigung",
+          "value": "fensterUndGlasreinigung"
+        },
+        {
+          "label": "Oberflächenreinigung",
+          "value": "oberflaechenreinigung"
+        },
+        {
+          "label": "Sanitärreinigung",
+          "value": "sanitaerreinigung"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0wohw6f",
+        "columns": null
+      },
+      "id": "Field_1fcmtyl",
+      "key": "nachbesserungsbereich",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie an, in welchem Bereich die Nachbesserung durchgeführt werden muss."
+    },
+    {
+      "label": "Art der Nachbesserung",
+      "values": [
+        {
+          "label": "Manuell",
+          "value": "manuell"
+        },
+        {
+          "label": "Roboter",
+          "value": "roboter"
+        },
+        {
+          "label": "Beide",
+          "value": "beide"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_1t0wqxr",
+        "columns": null
+      },
+      "id": "Field_1yt03mj",
+      "key": "artDerNachbesserung",
+      "validate": {
+        "required": true
+      },
+      "description": "Wählen Sie aus, ob die Nachbesserung manuell, durch einen Roboter oder durch beide erfolgen soll."
+    },
+    {
+      "label": "Beschreibung des Mangels",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_16gj37h",
+        "columns": null
+      },
+      "id": "Field_1jyu379",
+      "key": "beschreibungDesMangels",
+      "validate": {
+        "required": true
+      },
+      "description": "Beschreiben Sie den Mangel, der behoben werden soll."
+    },
+    {
+      "label": "Arbeitsanweisung",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_0oqn793",
+        "columns": null
+      },
+      "id": "Field_1hkkcdy",
+      "key": "arbeitsanweisung",
+      "validate": {
+        "required": true
+      },
+      "description": "Beschreiben Sie die konkreten Schritte zur Behebung des Mangels."
+    },
+    {
+      "subtype": "datetime",
+      "dateLabel": "Arbeitsbeginn",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_1pttnep",
+        "columns": null
+      },
+      "id": "Field_1bq05qj",
+      "key": "arbeitsbeginn",
+      "validate": {
+        "required": true
+      },
+      "timeLabel": "Time",
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 15,
+      "description": "Geben Sie an, wann die Nachbesserungsarbeiten begonnen haben."
+    },
+    {
+      "subtype": "datetime",
+      "dateLabel": "Arbeitsende",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_1acus9e",
+        "columns": null
+      },
+      "id": "Field_14d27fk",
+      "key": "arbeitsende",
+      "validate": {
+        "required": true
+      },
+      "timeLabel": "Time",
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 15,
+      "description": "Geben Sie an, wann die Nachbesserungsarbeiten beendet wurden."
+    },
+    {
+      "label": "Nachbesserung durchgeführt",
+      "values": [
+        {
+          "label": "Ja",
+          "value": "ja"
+        },
+        {
+          "label": "Nein",
+          "value": "nein"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_1vkreb9",
+        "columns": null
+      },
+      "id": "Field_0n61bcp",
+      "key": "nachbesserungDurchgefuehrt",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Bemerkungen",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1gqm3ag",
+        "columns": null
+      },
+      "id": "Field_1gc23ph",
+      "key": "bemerkungen"
+    },
+    {
+      "label": "Nachbesserung abschliessen",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_1775ewm",
+        "columns": null
+      },
+      "id": "Field_0ni1ych"
+    }
+  ],
+  "type": "default",
+  "id": "nachbesserung_durchfuehren",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

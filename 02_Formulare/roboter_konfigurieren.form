@@ -1,0 +1,164 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0nvbopj",
+        "columns": null
+      },
+      "id": "Field_0q65o1u",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Roboter-ID",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_031a5yy",
+        "columns": null
+      },
+      "id": "Field_1skzl0i",
+      "key": "roboterId",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie die Kennung des zu konfigurierenden Roboters an."
+    },
+    {
+      "label": "Reinigungsbereich",
+      "values": [
+        {
+          "label": "Bürofläche",
+          "value": "bueroflaeche"
+        },
+        {
+          "label": "Flur",
+          "value": "flur"
+        },
+        {
+          "label": "Eingangsbereich",
+          "value": "eingangsbereich"
+        },
+        {
+          "label": "Sonstiger Bereich",
+          "value": "sonstigerBereich"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0gh6931",
+        "columns": null
+      },
+      "id": "Field_1nlg938",
+      "key": "reinigungsbereich",
+      "validate": {
+        "required": true
+      },
+      "description": "Wählen Sie den Bereich aus, in dem der Roboter reinigen soll."
+    },
+    {
+      "label": "Reinigungsprogramm",
+      "values": [
+        {
+          "label": "Standard",
+          "value": "standard"
+        },
+        {
+          "label": "Intensiv",
+          "value": "intensiv"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_04506mm",
+        "columns": null
+      },
+      "id": "Field_1deuukq",
+      "key": "reinigungsprogramm",
+      "validate": {
+        "required": true
+      },
+      "description": "Wählen Sie das für den Einsatz passende Reinigungsprogramm aus."
+    },
+    {
+      "label": "Hindernisse berücksichtigt",
+      "values": [
+        {
+          "label": "Ja",
+          "value": "ja"
+        },
+        {
+          "label": "Nein",
+          "value": "nein"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_1mfsd05",
+        "columns": null
+      },
+      "id": "Field_17tug3n",
+      "key": "hindernisseBeruecksichtigt",
+      "validate": {
+        "required": true
+      },
+      "description": "Bestätigen Sie, ob mögliche Hindernisse bei der Konfiguration berücksichtigt wurden."
+    },
+    {
+      "label": "Konfiguration abgeschlossen",
+      "values": [
+        {
+          "label": "Ja",
+          "value": "ja"
+        },
+        {
+          "label": "Nein",
+          "value": "nein"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0ydls5c",
+        "columns": null
+      },
+      "id": "Field_0z4u4kr",
+      "key": "konfigurationAbgeschlossen",
+      "validate": {
+        "required": true
+      },
+      "description": "Bestätigen Sie, ob die Konfiguration vollständig abgeschlossen wurde."
+    },
+    {
+      "label": "Bemerkungen",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_06g5si3",
+        "columns": null
+      },
+      "id": "Field_10aqqyf",
+      "key": "bemerkungen"
+    },
+    {
+      "label": "Konfiguration speichern",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_1iihn5q",
+        "columns": null
+      },
+      "id": "Field_0vt2nqu"
+    }
+  ],
+  "type": "default",
+  "id": "roboter_konfigurieren",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

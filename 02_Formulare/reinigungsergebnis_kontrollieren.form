@@ -1,0 +1,113 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1fzj5un",
+        "columns": null
+      },
+      "id": "Field_1fubwo1",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Personalreinigung",
+      "values": [
+        {
+          "label": "Offen",
+          "value": "offen"
+        },
+        {
+          "label": "Abgeschlossen",
+          "value": "abgeschlossen"
+        },
+        {
+          "label": "Mangel vorhanden",
+          "value": "mangelVorhanden"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0qa6158",
+        "columns": null
+      },
+      "id": "Field_1y078nq",
+      "key": "personalreinigungStatus",
+      "validate": {
+        "required": true
+      },
+      "description": "Bewerten Sie den Status der manuell durchgeführten Reinigungsarbeiten."
+    },
+    {
+      "label": "Roboterreinigung",
+      "values": [
+        {
+          "label": "Offen",
+          "value": "offen"
+        },
+        {
+          "label": "Abgeschlossen",
+          "value": "abgeschlossen"
+        },
+        {
+          "label": "Mangel vorhanden",
+          "value": "mangelVorhanden"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0tgky5w",
+        "columns": null
+      },
+      "id": "Field_17ffh7f",
+      "key": "roboterreinigungStatus",
+      "validate": {
+        "required": true
+      },
+      "description": "Bewerten Sie den Status der durch den Roboter durchgeführten Bodenreinigung."
+    },
+    {
+      "label": "Festgestellte Mängel",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_07s5ins",
+        "columns": null
+      },
+      "id": "Field_1to5819",
+      "key": "festgestellteMaengel",
+      "description": "Beschreiben Sie festgestellte Mängel, die behoben werden müssen."
+    },
+    {
+      "label": "Bemerkungen",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1v0h9be",
+        "columns": null
+      },
+      "id": "Field_0vvzc65",
+      "key": "bemerkungen"
+    },
+    {
+      "label": "Ergebnis speichern",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_18q8ona",
+        "columns": null
+      },
+      "id": "Field_0fiud66"
+    }
+  ],
+  "type": "default",
+  "id": "reinigungsergebnis_kontrollieren",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

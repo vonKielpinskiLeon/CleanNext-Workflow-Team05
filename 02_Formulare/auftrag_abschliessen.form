@@ -1,0 +1,164 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0x26a0z",
+        "columns": null
+      },
+      "id": "Field_168a5va",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Kundenunternehmen",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0fc0ru9",
+        "columns": null
+      },
+      "id": "Field_1ivtn54",
+      "key": "kundenunternehmen",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "subtype": "datetime",
+      "dateLabel": "Vereinbarter Reinigungstermin",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_1u0sbgq",
+        "columns": null
+      },
+      "id": "Field_0ccowec",
+      "key": "vereinbarterReinigungstermin",
+      "validate": {
+        "required": true
+      },
+      "timeLabel": "Time",
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 15
+    },
+    {
+      "label": "Reinigungsergebnis",
+      "values": [
+        {
+          "label": "Erfolgreich",
+          "value": "erfolgreich"
+        },
+        {
+          "label": "Erfolgreich nach Nachbesserung",
+          "value": "erfolgreichNachNachbesserung"
+        },
+        {
+          "label": "Mit Mängeln abgeschlossen",
+          "value": "mitMaengelnAbgeschlossen"
+        },
+        {
+          "label": "Nicht erfolgreich",
+          "value": "nichtErfolgreich"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_14qht1z",
+        "columns": null
+      },
+      "id": "Field_1p4u8z0",
+      "key": "reinigungsErgebnis",
+      "validate": {
+        "required": true
+      },
+      "description": "Bewerten Sie das Gesamtergebnis des Reinigungsauftrags."
+    },
+    {
+      "label": "Ergebnis der Nachbesserung",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_148xwlv",
+        "columns": null
+      },
+      "id": "Field_09m0ecd",
+      "key": "ergebnisDerNachbesserung",
+      "validate": {
+        "required": false
+      },
+      "description": "Geben Sie an, ob die Nachbesserung erfolgreich durchgeführt wurde."
+    },
+    {
+      "subtype": "datetime",
+      "dateLabel": "Abschlussdatum",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_0pk6vbw",
+        "columns": null
+      },
+      "id": "Field_1t4r030",
+      "key": "abschlussdatum",
+      "validate": {
+        "required": true
+      },
+      "timeLabel": "Time",
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 15,
+      "description": "Geben Sie das Datum des endgültigen Auftragsabschlusses an."
+    },
+    {
+      "label": "Auftrag abgeschlossen",
+      "values": [
+        {
+          "label": "Ja",
+          "value": "ja"
+        },
+        {
+          "label": "Nein",
+          "value": "nein"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_17r7bz3",
+        "columns": null
+      },
+      "id": "Field_0qb46kr",
+      "key": "auftragAbgeschlossen",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Abschlussbemerkungen",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1fhraub",
+        "columns": null
+      },
+      "id": "Field_02w8iz8",
+      "key": "abschlussbemerkungen",
+      "description": "Tragen Sie zusätzliche Informationen zum Abschluss des Auftrags ein."
+    },
+    {
+      "label": "Auftrag abschliessen",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_1u0m9ln",
+        "columns": null
+      },
+      "id": "Field_1ihau9y"
+    }
+  ],
+  "type": "default",
+  "id": "auftrag_abschliessen",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

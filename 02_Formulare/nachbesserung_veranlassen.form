@@ -1,0 +1,138 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1kj8uj7",
+        "columns": null
+      },
+      "id": "Field_1sal7pi",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Betroffener Bereich",
+      "values": [
+        {
+          "label": "Bodenreinigung",
+          "value": "bodenreinigung"
+        },
+        {
+          "label": "Fenster-/Glasreinigung",
+          "value": "fensterUndGlasreinigung"
+        },
+        {
+          "label": "Oberflächenreinigung",
+          "value": "oberflaechenreinigung"
+        },
+        {
+          "label": "Sanitärreinigung",
+          "value": "sanitaerreinigung"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_1d0sphp",
+        "columns": null
+      },
+      "id": "Field_06vza3b",
+      "key": "betroffenerBereich",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie an, welcher Bereich von dem festgestellten Mangel betroffen ist."
+    },
+    {
+      "label": "Art der Nachbesserung",
+      "values": [
+        {
+          "label": "Manuell",
+          "value": "manuell"
+        },
+        {
+          "label": "Roboter",
+          "value": "roboter"
+        },
+        {
+          "label": "Beide",
+          "value": "beide"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_1k8ja7m",
+        "columns": null
+      },
+      "id": "Field_0dwa7l2",
+      "key": "artDerNachbesserung",
+      "validate": {
+        "required": true
+      },
+      "description": "Wählen Sie aus, ob die Nachbesserung manuell, durch einen Roboter oder durch beide erfolgen soll."
+    },
+    {
+      "label": "Priorität",
+      "values": [
+        {
+          "label": "Niedrig",
+          "value": "niedrig"
+        },
+        {
+          "label": "Mittel",
+          "value": "mittel"
+        },
+        {
+          "label": "Hoch",
+          "value": "hoch"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_1gteenc",
+        "columns": null
+      },
+      "id": "Field_1snvmmh",
+      "key": "prioritaet",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie an, wie dringend die Nachbesserung durchgeführt werden muss."
+    },
+    {
+      "label": "Beschreibung des Mangels",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_0szu10v",
+        "columns": null
+      },
+      "id": "Field_1j7gwar",
+      "key": "beschreibungDesMangels",
+      "validate": {
+        "required": true
+      },
+      "description": "Beschreiben Sie den festgestellten Mangel möglichst genau."
+    },
+    {
+      "label": "Nachbesserung veranlassen",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_12631l2",
+        "columns": null
+      },
+      "id": "Field_03f8w4s"
+    }
+  ],
+  "type": "default",
+  "id": "nachbesserung_veranlassen",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

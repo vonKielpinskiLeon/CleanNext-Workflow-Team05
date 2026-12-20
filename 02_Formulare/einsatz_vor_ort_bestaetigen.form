@@ -1,0 +1,119 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1iscapk",
+        "columns": null
+      },
+      "id": "Field_1gfimrx",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Einsatzadresse",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0oq6fom",
+        "columns": null
+      },
+      "id": "Field_0v9tzum",
+      "key": "einsatzadresse",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Mitarbeitername",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1v49m9h",
+        "columns": null
+      },
+      "id": "Field_06s3i8m",
+      "key": "mitarbeitername",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie den Namen der am Einsatzort eingetroffenen Reinigungskraft an."
+    },
+    {
+      "subtype": "datetime",
+      "dateLabel": "Ankunftszeit",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_0jgbuq6",
+        "columns": null
+      },
+      "id": "Field_1y6xdae",
+      "key": "ankunftszeit",
+      "validate": {
+        "required": true
+      },
+      "timeLabel": "Time",
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 15,
+      "description": "Geben Sie an, wann die Reinigungskraft am Einsatzort angekommen ist."
+    },
+    {
+      "label": "Arbeitsmittel vorhanden",
+      "values": [
+        {
+          "label": "Ja",
+          "value": "ja"
+        },
+        {
+          "label": "Nein",
+          "value": "nein"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_01xth95",
+        "columns": null
+      },
+      "id": "Field_03ifnqo",
+      "key": "arbeitsmittelVorhanden",
+      "validate": {
+        "required": true
+      },
+      "description": "Bestätigen Sie, ob alle benötigten Arbeitsmittel vorhanden sind."
+    },
+    {
+      "label": "Bemerkungen",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_0ima9z2",
+        "columns": null
+      },
+      "id": "Field_0sc7a7i",
+      "key": "bemerkungen",
+      "validate": {
+        "required": false
+      },
+      "description": "Dokumentieren Sie Besonderheiten oder Probleme bei der Ankunft."
+    },
+    {
+      "label": "Anwesenheit bestätigen",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_1ssd5ed",
+        "columns": null
+      },
+      "id": "Field_0mn75gr"
+    }
+  ],
+  "type": "default",
+  "id": "einsatz_vor_ort_bestaetigen",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

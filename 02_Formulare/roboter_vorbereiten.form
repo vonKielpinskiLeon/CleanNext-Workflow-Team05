@@ -1,0 +1,132 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0tjv8yq",
+        "columns": null
+      },
+      "id": "Field_1hkqw0f",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Roboter-ID",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0phj4gw",
+        "columns": null
+      },
+      "id": "Field_1ww85mk",
+      "key": "roboterId",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie die eindeutige Kennung des vorzubereitenden Roboters an."
+    },
+    {
+      "label": "Akku geladen",
+      "values": [
+        {
+          "label": "Ja",
+          "value": "ja"
+        },
+        {
+          "label": "Nein",
+          "value": "nein"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_1m320vb",
+        "columns": null
+      },
+      "id": "Field_1apbzhd",
+      "key": "akkuGeladen",
+      "validate": {
+        "required": true
+      },
+      "description": "Bestätigen Sie, ob der Akku ausreichend geladen ist."
+    },
+    {
+      "label": "Reinigungstank befüllt",
+      "values": [
+        {
+          "label": "Ja",
+          "value": "ja"
+        },
+        {
+          "label": "Nein",
+          "value": "nein"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_09l0lue",
+        "columns": null
+      },
+      "id": "Field_1jo215s",
+      "key": "reinigungstankBefuellt",
+      "validate": {
+        "required": true
+      },
+      "description": "Bestätigen Sie, ob der Reinigungstank ausreichend befüllt ist."
+    },
+    {
+      "label": "Bürsten und Filter geprüft",
+      "values": [
+        {
+          "label": "Ja",
+          "value": "ja"
+        },
+        {
+          "label": "Nein",
+          "value": "nein"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0k1astg",
+        "columns": null
+      },
+      "id": "Field_0i52pq0",
+      "key": "buerstenUndFilterGeprueft",
+      "validate": {
+        "required": true
+      },
+      "description": "Bestätigen Sie, ob Bürsten und Filter überprüft wurden."
+    },
+    {
+      "label": "Bemerkungen",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_08sq7az",
+        "columns": null
+      },
+      "id": "Field_047idty",
+      "key": "bemerkungen"
+    },
+    {
+      "label": "Vorbereitung bestätigen",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_04s7gt6",
+        "columns": null
+      },
+      "id": "Field_0yqkgj7"
+    }
+  ],
+  "type": "default",
+  "id": "roboter_vorbereiten",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

@@ -1,0 +1,125 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0jfq3qu",
+        "columns": null
+      },
+      "id": "Field_1l8t5ng",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Durchgeführte Leistungen",
+      "values": [
+        {
+          "label": "Fenster-/Glasreinigung",
+          "value": "fensterUndGlasreinigung"
+        },
+        {
+          "label": "Oberflächenreinigung",
+          "value": "oberflaechenreinigung"
+        },
+        {
+          "label": "Sanitärreinigung",
+          "value": "sanitaerreinigung"
+        }
+      ],
+      "type": "checklist",
+      "layout": {
+        "row": "Row_08nthni",
+        "columns": null
+      },
+      "id": "Field_1fhv0e5",
+      "key": "durchgefuehrteLeistungen",
+      "validate": {
+        "required": true
+      },
+      "description": "Wählen Sie die tatsächlich durchgeführten Reinigungsleistungen aus."
+    },
+    {
+      "label": "Ergebnis",
+      "values": [
+        {
+          "label": "Erfolgreich abgeschlossen",
+          "value": "erfolgreichAbgeschlossen"
+        },
+        {
+          "label": "Teilweise abgeschlossen",
+          "value": "teilweiseAbgeschlossen"
+        },
+        {
+          "label": "Nicht abgeschlossen",
+          "value": "nichtAbgeschlossen"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0cidj3r",
+        "columns": null
+      },
+      "id": "Field_1fdtbwp",
+      "key": "ergebnis",
+      "validate": {
+        "required": true
+      },
+      "description": "Bewerten Sie, ob die Reinigungsarbeiten vollständig und erfolgreich abgeschlossen wurden."
+    },
+    {
+      "label": "Nicht erledigte Arbeiten",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1isxc1w",
+        "columns": null
+      },
+      "id": "Field_00poa33",
+      "key": "nichtErledigteArbeiten",
+      "description": "Beschreiben Sie Arbeiten, die nicht oder nur teilweise durchgeführt werden konnten."
+    },
+    {
+      "label": "Fotodokumentation",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1lsi2fu",
+        "columns": null
+      },
+      "id": "Field_15jf65y",
+      "key": "fotodokumentation",
+      "description": "Fügen Sie einen Link zu Fotos des Reinigungsergebnisses ein."
+    },
+    {
+      "label": "Bemerkungen",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_0dchm6u",
+        "columns": null
+      },
+      "id": "Field_0sqxro5",
+      "key": "bemerkungen",
+      "description": "Tragen Sie zusätzliche Informationen zum Ergebnis der manuellen Reinigung ein."
+    },
+    {
+      "label": "Dokumentation speichern",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_04443ez",
+        "columns": null
+      },
+      "id": "Field_00vs2dr"
+    }
+  ],
+  "type": "default",
+  "id": "reinigungsergebnis_personal",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

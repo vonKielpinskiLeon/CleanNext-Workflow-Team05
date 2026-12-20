@@ -1,0 +1,158 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_091q0zz",
+        "columns": null
+      },
+      "id": "Field_0a2purs",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Kundenunternehmen",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1npyzws",
+        "columns": null
+      },
+      "id": "Field_0ryw6tm",
+      "key": "kundenunternehmen",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Einsatzadresse",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_12eh0bf",
+        "columns": null
+      },
+      "id": "Field_1bnm2sv",
+      "key": "einsatzadresse",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Gebäudefläche",
+      "type": "number",
+      "layout": {
+        "row": "Row_1ouna26",
+        "columns": null
+      },
+      "id": "Field_0auvnfv",
+      "key": "gebaeudeflaeche",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Gebuchte Reinigungsleistungen",
+      "values": [
+        {
+          "label": "Bodenreinigung",
+          "value": "bodenreinigung"
+        },
+        {
+          "label": "Fenster-/Glasreinigung",
+          "value": "fensterUndGlasreinigung"
+        },
+        {
+          "label": "Oberflächenreinigung",
+          "value": "oberflaechenreinigung"
+        },
+        {
+          "label": "Sanitärreinigung",
+          "value": "sanitaerreinigung"
+        }
+      ],
+      "type": "checklist",
+      "layout": {
+        "row": "Row_0yi0ins",
+        "columns": null
+      },
+      "id": "Field_1f0bvrd",
+      "key": "gebuchteReinigungsleistungen",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "subtype": "datetime",
+      "dateLabel": "Vereinbarter Reinigungstermin",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_1u8cuxy",
+        "columns": null
+      },
+      "id": "Field_0m11c7q",
+      "key": "vereinbarterReinigungstermin",
+      "validate": {
+        "required": true
+      },
+      "timeLabel": "Time",
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 15
+    },
+    {
+      "label": "Prüfstatus",
+      "values": [
+        {
+          "label": "Vollständig",
+          "value": "vollstaendig"
+        },
+        {
+          "label": "Unvollständig",
+          "value": "unvollstaendig"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_1h240ch",
+        "columns": null
+      },
+      "id": "Field_0apmtmx",
+      "key": "pruefstatus",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie an, ob die Auftragsdaten vollständig und korrekt sind."
+    },
+    {
+      "label": "Bemerkungen",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1uq6ky9",
+        "columns": null
+      },
+      "id": "Field_0dmpawp",
+      "key": "bemerkungen",
+      "description": "Dokumentieren Sie fehlende Angaben oder notwendige Korrekturen."
+    },
+    {
+      "label": "Prüfung speichern",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_0wq2hs0",
+        "columns": null
+      },
+      "id": "Field_07k7itv"
+    }
+  ],
+  "type": "default",
+  "id": "auftragsdaten_pruefen",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

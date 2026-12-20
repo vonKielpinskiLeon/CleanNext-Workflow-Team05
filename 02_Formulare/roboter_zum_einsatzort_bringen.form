@@ -1,0 +1,122 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0ojvlw0",
+        "columns": null
+      },
+      "id": "Field_1ghh38d",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Roboter-ID",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0w1gdcn",
+        "columns": null
+      },
+      "id": "Field_06gxbsc",
+      "key": "roboterId",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie die Kennung des zu transportierenden Roboters an."
+    },
+    {
+      "label": "Einsatzadresse",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0o1d9n2",
+        "columns": null
+      },
+      "id": "Field_0zbsft7",
+      "key": "einsatzadresse",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie die vollständige Adresse des Einsatzortes an."
+    },
+    {
+      "label": "Transport abgeschlossen",
+      "values": [
+        {
+          "label": "Ja",
+          "value": "ja"
+        },
+        {
+          "label": "Nein",
+          "value": "nein"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0y6d5et",
+        "columns": null
+      },
+      "id": "Field_1d4uuhd",
+      "key": "transportAbgeschlossen",
+      "validate": {
+        "required": true
+      },
+      "description": "Bestätigen Sie, ob der Roboter erfolgreich zum Einsatzort gebracht wurde."
+    },
+    {
+      "label": "Stromversorgung geprüft",
+      "values": [
+        {
+          "label": "Ja",
+          "value": "ja"
+        },
+        {
+          "label": "Nein",
+          "value": "nein"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_1vs1gf2",
+        "columns": null
+      },
+      "id": "Field_0ddamdk",
+      "key": "stromversorgungGeprueft",
+      "validate": {
+        "required": true
+      },
+      "description": "Bestätigen Sie, ob die Stromversorgung am Einsatzort überprüft wurde."
+    },
+    {
+      "label": "Bemerkungen",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1bian4z",
+        "columns": null
+      },
+      "id": "Field_0o296d1",
+      "key": "bemerkungen"
+    },
+    {
+      "label": "Ankunft bestätigen",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_1fgui9n",
+        "columns": null
+      },
+      "id": "Field_0pxy488"
+    }
+  ],
+  "type": "default",
+  "id": "roboter_zum_einsatzort_bringen",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

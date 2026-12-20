@@ -1,0 +1,119 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1443n01",
+        "columns": null
+      },
+      "id": "Field_01whceq",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Benötigte Roboter",
+      "type": "number",
+      "layout": {
+        "row": "Row_0dztfah",
+        "columns": null
+      },
+      "id": "Field_1qw9cre",
+      "key": "benoetigteRoboter",
+      "validate": {
+        "required": true,
+        "min": "1",
+        "max": "100"
+      },
+      "description": "Geben Sie an, wie viele Roboter für den Auftrag benötigt werden."
+    },
+    {
+      "label": "Verfügbare Roboter",
+      "values": [
+        {
+          "label": "Roboter 1",
+          "value": "roboter1"
+        },
+        {
+          "label": "Roboter 2",
+          "value": "roboter2"
+        },
+        {
+          "label": "Roboter 3",
+          "value": "roboter3"
+        }
+      ],
+      "type": "checklist",
+      "layout": {
+        "row": "Row_0gafpym",
+        "columns": null
+      },
+      "id": "Field_0jlrnc2",
+      "key": "verfuegbareRoboter",
+      "description": "Wählen Sie einen für den Einsatz verfügbaren Roboter aus."
+    },
+    {
+      "label": "Technischer Zustand",
+      "values": [
+        {
+          "label": "Einsatzbereit",
+          "value": "einsatzbereit"
+        },
+        {
+          "label": "Eingeschränkt einsatzbereit",
+          "value": "eingeschraenktEinsatzbereit"
+        },
+        {
+          "label": "Nicht einsatzbereit",
+          "value": "nichtEinsatzbereit"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0lr8ibz",
+        "columns": null
+      },
+      "id": "Field_1wibu2n",
+      "key": "technischerZustand",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie an, ob der Roboter technisch einsatzbereit ist."
+    },
+    {
+      "label": "Bemerkungen",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1av8mah",
+        "columns": null
+      },
+      "id": "Field_1q94pgd",
+      "key": "bemerkungen",
+      "validate": {
+        "required": false
+      },
+      "description": "Dokumentieren Sie technische Einschränkungen oder Auffälligkeiten."
+    },
+    {
+      "label": "Verfügbarkeit bestätigen",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_0u45kwm",
+        "columns": null
+      },
+      "id": "Field_1py597q"
+    }
+  ],
+  "type": "default",
+  "id": "roboterverfuegbarkeit_pruefen",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

@@ -1,0 +1,125 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0hgiby6",
+        "columns": null
+      },
+      "id": "Field_18cbgnv",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "subtype": "datetime",
+      "dateLabel": "Durchführungsdatum",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_13akms0",
+        "columns": null
+      },
+      "id": "Field_01lc0h8",
+      "key": "durchfuehrungsdatum",
+      "validate": {
+        "required": true
+      },
+      "timeLabel": "Time",
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 15
+    },
+    {
+      "label": "Verantwortliche Person",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_01bcdjy",
+        "columns": null
+      },
+      "id": "Field_0zewc0c",
+      "key": "verantwortlichePerson",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie an, wer für die Nachbesserung verantwortlich war."
+    },
+    {
+      "label": "Nachbesserung durchgeführt",
+      "values": [
+        {
+          "label": "Ja",
+          "value": "ja"
+        },
+        {
+          "label": "Nein",
+          "value": "nein"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_1acuzkx",
+        "columns": null
+      },
+      "id": "Field_0lbj7n2",
+      "key": "nachbesserungDurchgefuehrt",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Ergebnis der Nachbesserung",
+      "values": [
+        {
+          "label": "Erfolgreich",
+          "value": "erfolgreich"
+        },
+        {
+          "label": "Nicht erfolgreich",
+          "value": "nichtErfolgreich"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_1efpg5h",
+        "columns": null
+      },
+      "id": "Field_0yk5yw0",
+      "key": "ergebnisDerNachbesserung",
+      "validate": {
+        "required": true
+      },
+      "description": "Bewerten Sie, ob der festgestellte Mangel erfolgreich behoben wurde."
+    },
+    {
+      "label": "Bemerkungen",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_0iuslgs",
+        "columns": null
+      },
+      "id": "Field_05gv24e",
+      "key": "bemerkungen",
+      "description": "Tragen Sie zusätzliche Informationen zur Nachbesserung ein."
+    },
+    {
+      "label": "Dokumentation speichern",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_1sfepfq",
+        "columns": null
+      },
+      "id": "Field_1lclyoa"
+    }
+  ],
+  "type": "default",
+  "id": "nachbesserung_dokumentieren",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

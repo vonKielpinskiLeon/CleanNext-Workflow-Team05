@@ -1,0 +1,194 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0uhsuzy",
+        "columns": null
+      },
+      "id": "Field_03rjjdi",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Kundenunternehmen",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1mtz0yn",
+        "columns": null
+      },
+      "id": "Field_13zvtb8",
+      "key": "kundenunternehmen",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Einsatzadresse",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1gq71v0",
+        "columns": null
+      },
+      "id": "Field_0cgwyvh",
+      "key": "einsatzadresse",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Gebäudefläche",
+      "type": "number",
+      "layout": {
+        "row": "Row_0euz7z1",
+        "columns": null
+      },
+      "id": "Field_060xdbl",
+      "key": "gebaeudeflaeche",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Gebuchte Reinigungsleistungen",
+      "values": [
+        {
+          "label": "Bodenreinigung",
+          "value": "bodenreinigung"
+        },
+        {
+          "label": "Fenster-/Glasreinigung",
+          "value": "fensterUndGlasreinigung"
+        },
+        {
+          "label": "Oberflächenreinigung",
+          "value": "oberflaechenreinigung"
+        },
+        {
+          "label": "Sanitärreinigung",
+          "value": "sanitaerreinigung"
+        }
+      ],
+      "type": "checklist",
+      "layout": {
+        "row": "Row_0jauhpz",
+        "columns": null
+      },
+      "id": "Field_148w79x",
+      "key": "gebuchteReinigungsleistungen",
+      "validate": {
+        "required": true
+      },
+      "description": "Wählen Sie alle Reinigungsleistungen aus, die für diesen Auftrag gebucht wurden."
+    },
+    {
+      "subtype": "datetime",
+      "dateLabel": "Vereinbarter Reinigungstermin",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_0442yyr",
+        "columns": null
+      },
+      "id": "Field_0nsiyx3",
+      "key": "vereinbarterReinigungstermin",
+      "validate": {
+        "required": true
+      },
+      "timeLabel": "Time",
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 15
+    },
+    {
+      "label": "Einsatzleiter",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_072iz90",
+        "columns": null
+      },
+      "id": "Field_0qkgb1t",
+      "key": "einsatzleiter",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Anzahl Reinigungskräfte",
+      "type": "number",
+      "layout": {
+        "row": "Row_1637ora",
+        "columns": null
+      },
+      "id": "Field_0mv6q4b",
+      "key": "anzahlReinigungskraefte",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie an, wie viele Mitarbeitende für die manuelle Reinigung benötigt werden."
+    },
+    {
+      "label": "Anzahl Roboter",
+      "type": "number",
+      "layout": {
+        "row": "Row_0cejlci",
+        "columns": null
+      },
+      "id": "Field_1fqbxnw",
+      "key": "anzahlReinigungsroboter",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie an, wie viele Reinigungsroboter für die Bodenreinigung benötigt werden."
+    },
+    {
+      "subtype": "datetime",
+      "dateLabel": "Geplanter Einsatzbeginn",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_10fq44m",
+        "columns": null
+      },
+      "id": "Field_1fzd4jl",
+      "key": "geplanterEinsatzbeginn",
+      "timeLabel": "Time",
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 15,
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie den geplanten Beginn der Reinigungsarbeiten an."
+    },
+    {
+      "label": "Besondere Einsatzhinweise",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1gjfqgv",
+        "columns": null
+      },
+      "id": "Field_17zdpz5",
+      "key": "besondereEinsatzhinweise",
+      "description": "Tragen Sie zusätzliche Informationen ein, die bei der Einsatzplanung berücksichtigt werden müssen."
+    },
+    {
+      "label": "Wertschöpfungsprozess starten",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_1r9847v",
+        "columns": null
+      },
+      "id": "Field_139adaq"
+    }
+  ],
+  "type": "default",
+  "id": "wertschoepfung_start",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

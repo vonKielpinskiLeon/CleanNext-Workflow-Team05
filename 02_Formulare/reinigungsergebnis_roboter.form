@@ -1,0 +1,117 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0ysrujv",
+        "columns": null
+      },
+      "id": "Field_1h9q8vh",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Roboter-ID",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0y77qpi",
+        "columns": null
+      },
+      "id": "Field_0nnsaqn",
+      "key": "roboterId",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie die Kennung des Roboters an, dessen Reinigungsergebnis dokumentiert wird."
+    },
+    {
+      "label": "Reinigungsbereich",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0ig6jmj",
+        "columns": null
+      },
+      "id": "Field_0jq4mro",
+      "key": "reinigungsbereich",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie an, in welchem Bereich der Roboter gereinigt hat."
+    },
+    {
+      "label": "Reinigungsergebnis",
+      "values": [
+        {
+          "label": "Gut",
+          "value": "gut"
+        },
+        {
+          "label": "Mangel vorhanden",
+          "value": "mangelVorhanden"
+        },
+        {
+          "label": "Ausbaufähig",
+          "value": "ausbaufähig"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0jcruhk",
+        "columns": null
+      },
+      "id": "Field_0hlwfyo",
+      "key": "reinigungsergebnis",
+      "validate": {
+        "required": true
+      },
+      "description": "Bewerten Sie das Ergebnis der durchgeführten Bodenreinigung."
+    },
+    {
+      "label": "Technische Probleme",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_16h4atu",
+        "columns": null
+      },
+      "id": "Field_044xn3r",
+      "key": "technischeProbleme",
+      "validate": {
+        "required": false
+      },
+      "description": "Beschreiben Sie aufgetretene technische Probleme."
+    },
+    {
+      "label": "Fotodokumentation",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_13ee4os",
+        "columns": null
+      },
+      "id": "Field_0t9r7o4",
+      "key": "fotodokumentation",
+      "description": "Fügen Sie einen Link zu Fotos des Reinigungsergebnisses ein."
+    },
+    {
+      "label": "Ergebnis dokumentieren",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_136bck1",
+        "columns": null
+      },
+      "id": "Field_0v7mg35"
+    }
+  ],
+  "type": "default",
+  "id": "reinigungsergebnis_roboter",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

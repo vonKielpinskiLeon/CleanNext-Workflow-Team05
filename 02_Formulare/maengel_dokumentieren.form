@@ -1,0 +1,124 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0pgrdch",
+        "columns": null
+      },
+      "id": "Field_1gkexw0",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Betroffener Bereich",
+      "values": [
+        {
+          "label": "Bodenreinigung",
+          "value": "bodenreinigung"
+        },
+        {
+          "label": "Fenster-/Glasreinigung",
+          "value": "fensterUndGlasreinigung"
+        },
+        {
+          "label": "Oberflächenreinigung",
+          "value": "oberflaechenreinigung"
+        },
+        {
+          "label": "Sanitärreinigung",
+          "value": "sanitaerreinigung"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0lq41v7",
+        "columns": null
+      },
+      "id": "Field_0uvks88",
+      "key": "betroffenerBereich",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie an, in welchem Bereich der Mangel festgestellt wurde."
+    },
+    {
+      "label": "Ursache des Mängels",
+      "values": [
+        {
+          "label": "Personal",
+          "value": "personal"
+        },
+        {
+          "label": "Reinigungsroboter",
+          "value": "reinigungsRoboter"
+        },
+        {
+          "label": "Reinigungsmaterial",
+          "value": "reinigungsMaterial"
+        },
+        {
+          "label": "Unbekannte Ursache",
+          "value": "unbekannteUrsache"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_1ey0l3i",
+        "columns": null
+      },
+      "id": "Field_05otdd4",
+      "key": "ursacheDesMaengels",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Beschreibung des Mangels",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_0cgfeae",
+        "columns": null
+      },
+      "id": "Field_1vcjbel",
+      "key": "mangelBeschreibung",
+      "validate": {
+        "required": true
+      },
+      "description": "Beschreiben Sie den festgestellten Mangel möglichst genau."
+    },
+    {
+      "label": "Fotodokumentation",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_00o50w4",
+        "columns": null
+      },
+      "id": "Field_0cmfqey",
+      "key": "fotodokumentation",
+      "description": "Fügen Sie einen Link zu den Fotos des festgestellten Mangels ein."
+    },
+    {
+      "label": "Mangel speichern",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_0fm6lza",
+        "columns": null
+      },
+      "id": "Field_150006o"
+    }
+  ],
+  "type": "default",
+  "id": "maengel_dokumentieren",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

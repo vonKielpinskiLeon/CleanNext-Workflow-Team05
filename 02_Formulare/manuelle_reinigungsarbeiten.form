@@ -1,0 +1,170 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1y3el8e",
+        "columns": null
+      },
+      "id": "Field_1bht0g4",
+      "key": "auftragsnummer",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Zugewiesener Bereich",
+      "values": [
+        {
+          "label": "Bürofläche",
+          "value": "bueroflaeche"
+        },
+        {
+          "label": "Flur",
+          "value": "flur"
+        },
+        {
+          "label": "Eingangsbereich",
+          "value": "eingangsbereich"
+        },
+        {
+          "label": "Sonstiger Bereich",
+          "value": "sonstigerBereich"
+        }
+      ],
+      "type": "checklist",
+      "layout": {
+        "row": "Row_13mez4i",
+        "columns": null
+      },
+      "id": "Field_0i4tj6w",
+      "key": "zugewiesenerBereich",
+      "validate": {
+        "required": true
+      },
+      "description": "Geben Sie an, in welchem Bereich die Reinigungsarbeiten durchgeführt werden sollen."
+    },
+    {
+      "label": "Durchzuführende Leistungen",
+      "values": [
+        {
+          "label": "Fenster-/Glasreinigung",
+          "value": "fensterUndGlasreinigung"
+        },
+        {
+          "label": "Oberflächenreinigung",
+          "value": "oberflaechenreinigung"
+        },
+        {
+          "label": "Sanitärreinigung",
+          "value": "sanitaerreinigung"
+        }
+      ],
+      "type": "checklist",
+      "layout": {
+        "row": "Row_1xq9kqk",
+        "columns": null
+      },
+      "id": "Field_0gg8qyc",
+      "key": "durchzufuehrendeLeistungen",
+      "validate": {
+        "required": true
+      },
+      "description": "Wählen Sie die für diesen Bereich vorgesehenen Reinigungsleistungen aus."
+    },
+    {
+      "subtype": "datetime",
+      "dateLabel": "Arbeitsbeginn",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_0y3iygu",
+        "columns": null
+      },
+      "id": "Field_0m140v5",
+      "key": "arbeitsbeginn",
+      "validate": {
+        "required": true
+      },
+      "timeLabel": "Time",
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 15,
+      "description": "Geben Sie an, wann die Reinigungsarbeiten begonnen haben."
+    },
+    {
+      "subtype": "datetime",
+      "dateLabel": "Arbeitsende",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_05mr2he",
+        "columns": null
+      },
+      "id": "Field_1wxadv6",
+      "key": "arbeitsende",
+      "validate": {
+        "required": true
+      },
+      "timeLabel": "Time",
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 15,
+      "description": "Geben Sie an, wann die Reinigungsarbeiten beendet wurden."
+    },
+    {
+      "label": "Besonderheiten",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1pwpl7y",
+        "columns": null
+      },
+      "id": "Field_0oc9sf6",
+      "key": "besonderheiten",
+      "validate": {
+        "required": false
+      },
+      "description": "Dokumentieren Sie besondere Vorkommnisse oder Schwierigkeiten während der Reinigung."
+    },
+    {
+      "label": "Arbeit abgeschlossen",
+      "values": [
+        {
+          "label": "Ja",
+          "value": "ja"
+        },
+        {
+          "label": "Nein",
+          "value": "nein"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_04fw7rx",
+        "columns": null
+      },
+      "id": "Field_13gxwzb",
+      "key": "arbeitAbgeschlossen",
+      "validate": {
+        "required": true
+      },
+      "description": "Bestätigen Sie, ob alle zugewiesenen Reinigungsarbeiten abgeschlossen wurden."
+    },
+    {
+      "label": "Arbeiten abschließen",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_172ct74",
+        "columns": null
+      },
+      "id": "Field_1qz3rq2"
+    }
+  ],
+  "type": "default",
+  "id": "manuelle_reinigungsarbeiten",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}
