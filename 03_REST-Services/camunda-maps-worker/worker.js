@@ -3,9 +3,6 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-// ==========================================
-// 1. KONFIGURATION
-// ==========================================
 
 const client = new Client({
   baseUrl: process.env.CAMUNDA_BASE_URL,
@@ -26,10 +23,6 @@ const PHOTON_URL = "https://api.heigit.org/photon/v1";
 const DIRECTIONS_URL =
   "https://api.heigit.org/openrouteservice/v2/directions/driving-car";
 
-
-// ==========================================
-// 2. ADRESSE IN KOORDINATEN UMWANDELN
-// ==========================================
 
 async function adresseGeocodieren(adresse) {
 
@@ -60,16 +53,14 @@ async function adresseGeocodieren(adresse) {
     );
   }
 
-  // Photon liefert [Längengrad, Breitengrad].
+  
   const koordinaten = data.features[0].geometry.coordinates;
 
   return koordinaten;
 }
 
 
-// ==========================================
-// 3. ENTFERNUNG UND FAHRZEIT ABFRAGEN
-// ==========================================
+
 
 async function routeBerechnen(startKoordinaten, zielKoordinaten) {
 
@@ -105,10 +96,10 @@ async function routeBerechnen(startKoordinaten, zielKoordinaten) {
 
   const route = data.routes[0].summary;
 
-  // Entfernung von Metern in Kilometer umrechnen.
+  
   const entfernungKm = route.distance / 1000;
 
-  // Fahrzeit von Sekunden in Minuten umrechnen.
+  
   const fahrzeitMinuten = route.duration / 60;
 
   return {
@@ -119,9 +110,7 @@ async function routeBerechnen(startKoordinaten, zielKoordinaten) {
 }
 
 
-// ==========================================
-// 4. ANFAHRTSKOSTEN BERECHNEN
-// ==========================================
+
 
 function anfahrtskostenBerechnen(entfernungKm) {
 
@@ -131,9 +120,7 @@ function anfahrtskostenBerechnen(entfernungKm) {
 }
 
 
-// ==========================================
-// 5. MAPS EXTERNAL TASK
-// ==========================================
+
 
 client.subscribe(
   "maps_route_berechnen",
@@ -144,7 +131,7 @@ client.subscribe(
       console.log("--------------------------------");
       console.log("Maps External Task gestartet.");
 
-      // Kundenadresse aus Camunda auslesen.
+   
       const kundenadresse = task.variables.get("gebaeudeadresse");
 
       if (!kundenadresse) {
@@ -162,20 +149,20 @@ client.subscribe(
       console.log("Startadresse:", START_ADRESSE);
       console.log("Kundenadresse:", kundenadresse);
 
-      // Start- und Zieladresse geocodieren.
+      
       const startKoordinaten =
         await adresseGeocodieren(START_ADRESSE);
 
       const zielKoordinaten =
         await adresseGeocodieren(kundenadresse);
 
-      // Route über OpenRouteService berechnen.
+  
       const route = await routeBerechnen(
         startKoordinaten,
         zielKoordinaten
       );
 
-      // Anfahrtskosten berechnen.
+    
       const anfahrtskostenEuro =
         anfahrtskostenBerechnen(route.entfernungKm);
 
@@ -183,14 +170,14 @@ client.subscribe(
       console.log("Fahrzeit:", route.fahrzeitMinuten, "Minuten");
       console.log("Anfahrtskosten:", anfahrtskostenEuro, "Euro");
 
-      // Werte als Camunda-Prozessvariablen speichern.
+     
       const variables = new Variables();
 
       variables.set("entfernungKm", route.entfernungKm);
       variables.set("fahrzeitMinuten", route.fahrzeitMinuten);
       variables.set("anfahrtskostenEuro", anfahrtskostenEuro);
 
-      // External Task abschließen und Variablen zurückgeben.
+      
       await taskService.complete(task, variables);
 
       console.log("Maps External Task erfolgreich abgeschlossen.");
@@ -213,9 +200,7 @@ client.subscribe(
 );
 
 
-// ==========================================
-// 6. BISHERIGE EXTERNAL TASKS
-// ==========================================
+
 
 const topics = [
   "einsatzmitteilung-versenden",
