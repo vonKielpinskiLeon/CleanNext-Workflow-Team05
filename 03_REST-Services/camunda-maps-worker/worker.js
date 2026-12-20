@@ -190,7 +190,7 @@ client.subscribe(
       await taskService.handleFailure(task, {
         errorMessage: error.message,
         errorDetails: error.stack || "",
-        retries: 0,
+        retries: 3,
         retryTimeout: 10000,
       });
 
