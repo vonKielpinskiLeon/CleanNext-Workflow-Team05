@@ -40,15 +40,25 @@ client.subscribe(process.env.GITHUB_TICKET_TOPIC || 'github-ticket-create', asyn
       '', '## Beschreibung', asText(description)
     ].join('\n');
 
-    const response = await fetch(`https://api.github.com/repos/${encodeURIComponent(process.env.GITHUB_OWNER)}/${encodeURIComponent(process.env.GITHUB_REPO)}/issues`, {
-      method: 'POST',
+    const response = await fetch(
+      `https://api.github.com/repos/${encodeURIComponent(process.env.GITHUB_OWNER)}/${encodeURIComponent(process.env.GITHUB_REPO)}/issues`,
+
+      {
+        method: 'POST',
       headers: {
         'Accept': 'application/vnd.github+json',
         'Authorization': `Bearer ${process.env.GITHUB_TOKEN}`,
         'X-GitHub-Api-Version': '2022-11-28',
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ title, body, labels: (process.env.GITHUB_LABELS || 'cleannext,service').split(',').map(s => s.trim()).filter(Boolean) })
+      body: JSON.stringify({
+        title,
+        body,
+        labels: (process.env.GITHUB_LABELS || 'cleannext,service')
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean)
+      })
     });
     const data = await response.json();
     if (!response.ok) throw new Error(`GitHub API ${response.status}: ${data.message || JSON.stringify(data)}`);
