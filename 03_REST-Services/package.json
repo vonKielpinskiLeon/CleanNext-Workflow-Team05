@@ -1,0 +1,15 @@
+{
+  "name": "cleannext-rest-workers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Camunda 7 External Task workers for GitHub tickets and Slack notifications",
+  "main": "github-ticket-worker.js",
+  "scripts": {
+    "github-worker": "node github-ticket-worker.js",
+    "slack-worker": "node slack-notification-worker.js"
+  },
+  "dependencies": {
+    "camunda-external-task-client-js": "^3.1.0",
+    "dotenv": "^16.4.7"
+  }
+}
