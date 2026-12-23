@@ -1,5 +1,7 @@
 'use strict';
 
+require('dotenv').config();
+
 // Camunda 7 External Task Worker: sends process-variable based Slack notifications.
 const { Client, logger } = require('camunda-external-task-client-js');
 
@@ -16,7 +18,7 @@ const client = new Client({
 const first = (...values) => values.find(v => v !== undefined && v !== null && String(v).trim() !== '');
 const display = (v, fallback = 'nicht angegeben') => v === undefined || v === null || v === '' ? fallback : String(v);
 
-client.subscribe(process.env.SLACK_NOTIFICATION_TOPIC || 'slack-notify', async ({ task, taskService }) => {
+client.subscribe(process.env.SLACK_NOTIFICATION_TOPIC || 'eingangsbestaetigung-versenden', async ({ task, taskService }) => {
   try {
     const v = task.variables.getAll();
     const applicant = first(v.bewerberName);

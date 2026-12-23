@@ -1,7 +1,7 @@
 'use strict';
 
 // Camunda 7 External Task Worker: creates a GitHub Issue and stores its ID in Camunda.
-const { Client, logger } = require('camunda-external-task-client-js');
+const { Client, logger, Variables } = require('camunda-external-task-client-js');
 
 const required = ['CAMUNDA_BASE_URL', 'GITHUB_TOKEN', 'GITHUB_OWNER', 'GITHUB_REPO'];
 for (const key of required) {
@@ -63,7 +63,7 @@ client.subscribe(process.env.GITHUB_TICKET_TOPIC || 'github-ticket-create', asyn
     const data = await response.json();
     if (!response.ok) throw new Error(`GitHub API ${response.status}: ${data.message || JSON.stringify(data)}`);
 
-    const vars = task.variables;
+    const vars = new Variables();
     vars.set('githubTicketId', String(data.id));
     vars.set('githubTicketNumber', data.number);
     vars.set('githubTicketUrl', data.html_url);
