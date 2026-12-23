@@ -1,0 +1,6 @@
+{
+  "Name": "RPA_Bot2_Service",
+  "ProjectType": "Process",
+  "Description": "Automatisierte Übertragung und Dokumentation genehmigter Rückerstattungen aus dem CleanNext-Service-Prozess in Excel.",
+  "MainFile": "Main.xaml"
+}
