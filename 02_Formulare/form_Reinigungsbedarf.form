@@ -1,0 +1,67 @@
+{
+  "components": [
+    {
+      "label": "Welche Reinigungsart wird benötigt?",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1si4dr5",
+        "columns": null
+      },
+      "id": "Field_1a5m7ln",
+      "key": "reinigungsart"
+    },
+    {
+      "label": "Verschmutzungsgrad",
+      "values": [
+        {
+          "label": "Leicht",
+          "value": "leicht"
+        },
+        {
+          "label": "Mittel",
+          "value": "mittel"
+        },
+        {
+          "label": "Stark",
+          "value": "stark"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0xah1y1",
+        "columns": null
+      },
+      "id": "Field_0dccswv",
+      "key": "verschmutzungsgrad"
+    },
+    {
+      "label": "Gewünschte Zusatzleistungen",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_0sq5u5q",
+        "columns": null
+      },
+      "id": "Field_1x9k7bd",
+      "key": "zusatzleistungen"
+    },
+    {
+      "label": "Weitere Bemerkungen",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_0scfeqm",
+        "columns": null
+      },
+      "id": "Field_0okilry",
+      "key": "bemerkungenReinigung"
+    }
+  ],
+  "type": "default",
+  "id": "Form_0f5zwa0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

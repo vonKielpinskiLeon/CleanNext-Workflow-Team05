@@ -1,0 +1,54 @@
+{
+  "components": [
+    {
+      "label": "Angebotspreis in Euro",
+      "type": "number",
+      "layout": {
+        "row": "Row_04jt1xl",
+        "columns": null
+      },
+      "id": "Field_0j1t4aq",
+      "key": "angebotPreis"
+    },
+    {
+      "label": "Geschätzte Arbeitsstunden",
+      "type": "number",
+      "layout": {
+        "row": "Row_0hid9xx",
+        "columns": null
+      },
+      "id": "Field_1p450vf",
+      "key": "arbeitsstunden"
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Angebot gültig bis",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_0imkx7e",
+        "columns": null
+      },
+      "id": "Field_0fkvth2",
+      "key": "angebotsGueltigBis"
+    },
+    {
+      "label": "Beschreibung des Angebots",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1tc5bqj",
+        "columns": null
+      },
+      "id": "Field_0es6abh",
+      "key": "angebotsBeschreibung"
+    }
+  ],
+  "type": "default",
+  "id": "Form_1d7q0pf",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

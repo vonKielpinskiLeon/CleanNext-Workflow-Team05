@@ -1,0 +1,43 @@
+{
+  "components": [
+    {
+      "label": "Neuer Angebotspreis",
+      "type": "number",
+      "layout": {
+        "row": "Row_1cp729l",
+        "columns": null
+      },
+      "id": "Field_10ry8o4",
+      "key": "neuerAngebotPreis"
+    },
+    {
+      "label": "Grund der Anpassung",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_1s0q0pe",
+        "columns": null
+      },
+      "id": "Field_1xwpkow",
+      "key": "aenderungsgrund"
+    },
+    {
+      "label": "Beschreibung der Änderung",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_0sozpiz",
+        "columns": null
+      },
+      "id": "Field_04r6fn6",
+      "key": "neueAngebotsBeschreibung"
+    }
+  ],
+  "type": "default",
+  "id": "Form_0rwuy85",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

@@ -1,0 +1,54 @@
+{
+  "components": [
+    {
+      "label": "Zuständige Einsatzleitung",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0usd5en",
+        "columns": null
+      },
+      "id": "Field_0hkzhlb",
+      "key": "einsatzleitung"
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Einsatzdatum",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_1iwt1j1",
+        "columns": null
+      },
+      "id": "Field_0yrdmwp",
+      "key": "einsatzDatum"
+    },
+    {
+      "label": "Hinweise für das Reinigungsteam",
+      "type": "textarea",
+      "layout": {
+        "row": "Row_0i1a7qy",
+        "columns": null
+      },
+      "id": "Field_1mj9h79",
+      "key": "einsatzHinweise"
+    },
+    {
+      "label": "Übergabe an Einsatzplanung bestätigt",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_0zq183q",
+        "columns": null
+      },
+      "id": "Field_0yf3062",
+      "key": "einsatzplanungBestaetigt"
+    }
+  ],
+  "type": "default",
+  "id": "Form_0hchpam",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

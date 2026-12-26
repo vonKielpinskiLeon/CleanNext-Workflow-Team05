@@ -1,0 +1,55 @@
+{
+  "components": [
+    {
+      "label": "Auftragsnummer",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1liveqy",
+        "columns": null
+      },
+      "id": "Field_0oriw0y",
+      "key": "auftragsNummer"
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Auftragsdatum",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_1e2wey3",
+        "columns": null
+      },
+      "id": "Field_1irg22l",
+      "key": "auftragsDatum"
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Geplanter Einsatztermin",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_0vkwkvy",
+        "columns": null
+      },
+      "id": "Field_1fd6qyx",
+      "key": "einsatzDatum"
+    },
+    {
+      "label": "Kundenname",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1wqzmty",
+        "columns": null
+      },
+      "id": "Field_0qo1qmt",
+      "key": "kundenName"
+    }
+  ],
+  "type": "default",
+  "id": "Form_1rnjjgy",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.52.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}
