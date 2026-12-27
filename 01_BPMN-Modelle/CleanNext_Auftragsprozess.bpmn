@@ -34,6 +34,7 @@
         <bpmn:flowNodeRef>Activity_0zktaui</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_1ri8s2y</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_1mcid3y</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1ja0sl1</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:userTask id="Activity_0tnpzjk" name="Anfrage erfassen" camunda:formRef="Form_0bb2r84" camunda:formRefBinding="latest">
@@ -41,7 +42,7 @@
       <bpmn:incoming>Flow_11hnypv</bpmn:incoming>
       <bpmn:outgoing>Flow_0rj2z9n</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:startEvent id="Event_1wkklae" name="Kundenanfrage eingegangen" camunda:formRef="CleanNext_Auftrag_Startformular" camunda:formRefBinding="latest">
+    <bpmn:startEvent id="Event_1wkklae" name="Kundenanfrage eingegangen" camunda:formRef="Form_0bb2r84" camunda:formRefBinding="latest">
       <bpmn:extensionElements />
       <bpmn:outgoing>Flow_11hnypv</bpmn:outgoing>
       <bpmn:messageEventDefinition id="MessageEventDefinition_1i9k4tq" messageRef="Message_0job9lj" />
@@ -61,16 +62,21 @@
       <bpmn:outgoing>Flow_1h8hlbs</bpmn:outgoing>
       <bpmn:outgoing>Flow_09pwpzb</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:userTask id="Activity_0dneyvb" name="Reinigungs-bedarf analysieren">
+    <bpmn:userTask id="Activity_0dneyvb" name="Reinigungs-bedarf analysieren" camunda:formRef="Form_0f5zwa0" camunda:formRefBinding="latest">
       <bpmn:incoming>Flow_09pwpzb</bpmn:incoming>
       <bpmn:outgoing>Flow_118iyfc</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:userTask id="Activity_1rs5cn6" name="Reinigungs-angebot erstellen">
+    <bpmn:userTask id="Activity_1rs5cn6" name="Reinigungs-angebot erstellen" camunda:formRef="Form_1d7q0pf" camunda:formRefBinding="latest">
       <bpmn:incoming>Flow_0ebd8iq</bpmn:incoming>
-      <bpmn:incoming>Flow_03kkrr6</bpmn:incoming>
+      <bpmn:incoming>Flow_12ywgrp</bpmn:incoming>
       <bpmn:outgoing>Flow_12seszd</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="Activity_08yynv6" name="Angebot an Kunden senden">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="angebotVersendet" label="Angebot an Kunden versendet?" type="boolean" />
+        </camunda:formData>
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_12seszd</bpmn:incoming>
       <bpmn:incoming>Flow_1p8z68u</bpmn:incoming>
       <bpmn:outgoing>Flow_1mz5o08</bpmn:outgoing>
@@ -100,32 +106,34 @@
       <bpmn:outgoing>Flow_0ebd8iq</bpmn:outgoing>
       <bpmn:outgoing>Flow_01z4tfv</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:userTask id="Activity_0id04wr" name="Auftrag an Einsatzplanung übergeben">
+    <bpmn:userTask id="Activity_0id04wr" name="Auftrag an Einsatzplanung übergeben" camunda:formRef="Form_0hchpam" camunda:formRefBinding="latest">
       <bpmn:incoming>Flow_1e4wk2c</bpmn:incoming>
       <bpmn:outgoing>Flow_131w57l</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:endEvent id="Event_15egxy1" name="Auftrag bestätigt und übergeben">
       <bpmn:incoming>Flow_131w57l</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:userTask id="Activity_1sv5nwp" name="Auftrag im System erfassen">
+    <bpmn:userTask id="Activity_1sv5nwp" name="Auftrag im System erfassen" camunda:formRef="Form_1rnjjgy" camunda:formRefBinding="latest">
       <bpmn:incoming>Flow_1hidtr4</bpmn:incoming>
       <bpmn:outgoing>Flow_09jz8t3</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:endEvent id="Event_0uau3rv" name="Angebot abgelehnt">
       <bpmn:incoming>Flow_0sbqdhz</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:userTask id="Activity_0df814d" name="Angebot anpassen">
+    <bpmn:userTask id="Activity_0df814d" name="Angebot anpassen" camunda:formRef="Form_0rwuy85" camunda:formRefBinding="latest">
       <bpmn:incoming>Flow_1vglgcx</bpmn:incoming>
       <bpmn:outgoing>Flow_1p8z68u</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="Activity_1ncciii" name="Fehlende Angaben beim Kunden nachfordern">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="fehlendeAngaben" label="Welche Angaben fehlen?" type="string" />
+          <camunda:formField id="rueckfrageVersendet" label="Rückfrage an Kunden versendet?" type="boolean" />
+        </camunda:formData>
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_1h8hlbs</bpmn:incoming>
       <bpmn:outgoing>Flow_1of22av</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:task id="Activity_1mcid3y" name="Alternativ-termin mit Kunden abstimmen">
-      <bpmn:incoming>Flow_01z4tfv</bpmn:incoming>
-      <bpmn:outgoing>Flow_03kkrr6</bpmn:outgoing>
-    </bpmn:task>
     <bpmn:sequenceFlow id="Flow_11hnypv" sourceRef="Event_1wkklae" targetRef="Activity_0tnpzjk" />
     <bpmn:sequenceFlow id="Flow_0rj2z9n" sourceRef="Activity_0tnpzjk" targetRef="Activity_0deqhfs" />
     <bpmn:sequenceFlow id="Flow_1of22av" sourceRef="Activity_1ncciii" targetRef="Activity_0deqhfs" />
@@ -140,7 +148,6 @@
     <bpmn:sequenceFlow id="Flow_0ebd8iq" name="Ja" sourceRef="Gateway_1ri8s2y" targetRef="Activity_1rs5cn6">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${terminVerfuegbar == true}</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_03kkrr6" sourceRef="Activity_1mcid3y" targetRef="Activity_1rs5cn6" />
     <bpmn:sequenceFlow id="Flow_12seszd" sourceRef="Activity_1rs5cn6" targetRef="Activity_08yynv6" />
     <bpmn:sequenceFlow id="Flow_1p8z68u" sourceRef="Activity_0df814d" targetRef="Activity_08yynv6" />
     <bpmn:sequenceFlow id="Flow_1mz5o08" sourceRef="Activity_08yynv6" targetRef="Event_1nud0sz" />
@@ -165,6 +172,29 @@
       <bpmn:incoming>Flow_09jz8t3</bpmn:incoming>
       <bpmn:outgoing>Flow_1e4wk2c</bpmn:outgoing>
     </bpmn:sendTask>
+    <bpmn:userTask id="Activity_1mcid3y" name="Alternativ-termin mit Kunden abstimmen">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="alternativTermin" label="vereinbarter Alternativtermin" type="date" />
+          <camunda:formField id="alternativTerminBestaetigt" label="Alternativtermin vom Kunden bestätigt?" type="boolean" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_01z4tfv</bpmn:incoming>
+      <bpmn:incoming>Flow_0wugd5n</bpmn:incoming>
+      <bpmn:outgoing>Flow_1io6ppb</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_1io6ppb" sourceRef="Activity_1mcid3y" targetRef="Gateway_1ja0sl1" />
+    <bpmn:sequenceFlow id="Flow_12ywgrp" name="Ja" sourceRef="Gateway_1ja0sl1" targetRef="Activity_1rs5cn6">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${alternativTerminBestaetigt == true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:exclusiveGateway id="Gateway_1ja0sl1" name="Alternativtermin bestätigt?">
+      <bpmn:incoming>Flow_1io6ppb</bpmn:incoming>
+      <bpmn:outgoing>Flow_12ywgrp</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0wugd5n</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_0wugd5n" name="Nein" sourceRef="Gateway_1ja0sl1" targetRef="Activity_1mcid3y">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${alternativTerminBestaetigt == false}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
   </bpmn:process>
   <bpmn:process id="Process_0h0zhpa" isExecutable="false" />
   <bpmn:message id="Message_0job9lj" name="Kundenanfrage" />
@@ -265,12 +295,17 @@
         <dc:Bounds x="1170" y="390" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1mcid3y_di" bpmnElement="Activity_1mcid3y">
-        <dc:Bounds x="1940" y="1000" width="100" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1ytzvqj_di" bpmnElement="Activity_18ve4pl">
         <dc:Bounds x="3500" y="380" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0z0ki7a_di" bpmnElement="Activity_1mcid3y">
+        <dc:Bounds x="1930" y="940" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1ja0sl1_di" bpmnElement="Gateway_1ja0sl1" isMarkerVisible="true">
+        <dc:Bounds x="1815" y="965" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1727.5" y="976" width="77" height="27" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_11hnypv_di" bpmnElement="Flow_11hnypv">
         <di:waypoint x="328" y="540" />
@@ -320,11 +355,6 @@
           <dc:Bounds x="1669" y="740" width="12" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_03kkrr6_di" bpmnElement="Flow_03kkrr6">
-        <di:waypoint x="1940" y="1040" />
-        <di:waypoint x="1900" y="1040" />
-        <di:waypoint x="1900" y="580" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_12seszd_di" bpmnElement="Flow_12seszd">
         <di:waypoint x="1910" y="540" />
         <di:waypoint x="2040" y="540" />
@@ -373,8 +403,8 @@
       <bpmndi:BPMNEdge id="Flow_01z4tfv_di" bpmnElement="Flow_01z4tfv">
         <di:waypoint x="1660" y="955" />
         <di:waypoint x="1660" y="1120" />
-        <di:waypoint x="1990" y="1120" />
-        <di:waypoint x="1990" y="1080" />
+        <di:waypoint x="1980" y="1120" />
+        <di:waypoint x="1980" y="1020" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="1678" y="1053" width="23" height="14" />
         </bpmndi:BPMNLabel>
@@ -390,6 +420,26 @@
       <bpmndi:BPMNEdge id="Flow_131w57l_di" bpmnElement="Flow_131w57l">
         <di:waypoint x="3870" y="420" />
         <di:waypoint x="4042" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1io6ppb_di" bpmnElement="Flow_1io6ppb">
+        <di:waypoint x="1930" y="990" />
+        <di:waypoint x="1865" y="990" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12ywgrp_di" bpmnElement="Flow_12ywgrp">
+        <di:waypoint x="1840" y="965" />
+        <di:waypoint x="1840" y="580" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1844" y="853.5" width="12" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0wugd5n_di" bpmnElement="Flow_0wugd5n">
+        <di:waypoint x="1840" y="1015" />
+        <di:waypoint x="1840" y="1070" />
+        <di:waypoint x="1940" y="1070" />
+        <di:waypoint x="1940" y="1020" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1879" y="1052" width="23" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="Participant_0474zp3_di" bpmnElement="Participant_0474zp3" isHorizontal="true">
         <dc:Bounds x="170" y="80" width="3980" height="160" />
@@ -408,8 +458,8 @@
         <di:waypoint x="1450" y="890" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1eqasrc_di" bpmnElement="Flow_1eqasrc">
-        <di:waypoint x="1980" y="1000" />
-        <di:waypoint x="1980" y="240" />
+        <di:waypoint x="1970" y="940" />
+        <di:waypoint x="1970" y="240" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0fds48c_di" bpmnElement="Flow_0fds48c">
         <di:waypoint x="310" y="240" />
