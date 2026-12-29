@@ -1,0 +1,6 @@
+{
+  "Name": "CleanNext_RPA_RechnungsAuftragsdaten",
+  "ProjectType": "Process",
+  "Description": "Automatisierung der Rechnungs- und Auftragsdaten über Camunda",
+  "MainFile": "Main.xaml"
+}

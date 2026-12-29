@@ -1,0 +1,10 @@
+.local/
+.objects/
+.screenshots/
+.tmh/
+.settings/
+.storage/
+Main(Automatisch gespeichert)
+bin/
+obj/
+
