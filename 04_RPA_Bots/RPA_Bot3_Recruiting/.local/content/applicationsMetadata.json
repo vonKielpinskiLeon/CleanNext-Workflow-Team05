@@ -12,16 +12,6 @@
       "Version": null
     },
     {
-      "ApplicationType": "API",
-      "ExecutablePath": null,
-      "Url": {
-        "Value": "http://localhost:8080",
-        "IsExpression": false
-      },
-      "Arguments": null,
-      "Version": null
-    },
-    {
       "ApplicationType": "WindowsApplication",
       "ExecutablePath": {
         "Value": "word.exe",
@@ -32,6 +22,16 @@
         "Value": "\"Output\\Arbeitsvertrag_\" + bewerberName + \".docx\"",
         "IsExpression": true
       },
+      "Version": null
+    },
+    {
+      "ApplicationType": "API",
+      "ExecutablePath": null,
+      "Url": {
+        "Value": "http://localhost:8080",
+        "IsExpression": false
+      },
+      "Arguments": null,
       "Version": null
     }
   ]

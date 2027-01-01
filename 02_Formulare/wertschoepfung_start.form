@@ -124,7 +124,9 @@
       "id": "Field_0mv6q4b",
       "key": "anzahlReinigungskraefte",
       "validate": {
-        "required": true
+        "required": true,
+        "min": "0",
+        "max": "100"
       },
       "description": "Geben Sie an, wie viele Mitarbeitende für die manuelle Reinigung benötigt werden."
     },
@@ -138,7 +140,9 @@
       "id": "Field_1fqbxnw",
       "key": "anzahlReinigungsroboter",
       "validate": {
-        "required": true
+        "required": true,
+        "min": "0",
+        "max": "100"
       },
       "description": "Geben Sie an, wie viele Reinigungsroboter für die Bodenreinigung benötigt werden."
     },

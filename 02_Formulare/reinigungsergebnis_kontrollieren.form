@@ -27,6 +27,10 @@
         {
           "label": "Mangel vorhanden",
           "value": "mangelVorhanden"
+        },
+        {
+          "label": "Nicht gebucht",
+          "value": "nichtGebucht"
         }
       ],
       "type": "select",
@@ -55,6 +59,10 @@
         {
           "label": "Mangel vorhanden",
           "value": "mangelVorhanden"
+        },
+        {
+          "label": "Nicht gebucht",
+          "value": "nichtGebucht"
         }
       ],
       "type": "select",

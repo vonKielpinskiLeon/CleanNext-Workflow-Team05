@@ -21,9 +21,9 @@
         <bpmn:flowNodeRef>Gateway_0au5b08</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_0a0nlmx</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_1fn5f98</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RpaVertragErstellen</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_VollstaendigkeitPruefen</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_Absage</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Task_RpaVertragErstellen</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="StartEvent_Bewerbung" name="Bewerbung eingereicht" camunda:formRef="form_start_recruiting" camunda:formRefBinding="latest">
@@ -97,20 +97,18 @@
     <bpmn:endEvent id="Event_1fn5f98" name="Mitarbeiter eingestellt">
       <bpmn:incoming>Flow_1r88tnh</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:scriptTask id="Task_VollstaendigkeitPruefen" name="Vollständigkeit der Angaben prüfen" scriptFormat="javascript">
-      <bpmn:incoming>Flow_1aebbes</bpmn:incoming>
-      <bpmn:outgoing>Flow_1p4rjfd</bpmn:outgoing>
-      <bpmn:script>// Platzhalter</bpmn:script>
-    </bpmn:scriptTask>
-    <bpmn:scriptTask id="Task_Absage" name="Absage per Mail versenden" scriptFormat="javascript">
-      <bpmn:incoming>Flow_0xapvwz</bpmn:incoming>
-      <bpmn:outgoing>Flow_0fmpzpz</bpmn:outgoing>
-      <bpmn:script>// Platzhalter</bpmn:script>
-    </bpmn:scriptTask>
     <bpmn:serviceTask id="Task_RpaVertragErstellen" name="Daten in Mitarbeiterliste übernehmen &#38; Arbeitsvertrag erstellen" camunda:type="external" camunda:topic="rpa_recruiting_einstellung">
       <bpmn:incoming>Flow_0umyrde</bpmn:incoming>
       <bpmn:outgoing>Flow_1r88tnh</bpmn:outgoing>
     </bpmn:serviceTask>
+    <bpmn:task id="Task_VollstaendigkeitPruefen" name="Vollständigkeit der Angaben prüfen">
+      <bpmn:incoming>Flow_1aebbes</bpmn:incoming>
+      <bpmn:outgoing>Flow_1p4rjfd</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Absage" name="Absage per Mail versenden">
+      <bpmn:incoming>Flow_0xapvwz</bpmn:incoming>
+      <bpmn:outgoing>Flow_0fmpzpz</bpmn:outgoing>
+    </bpmn:task>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_Recruiting">
@@ -181,14 +179,14 @@
           <dc:Bounds x="1434" y="655" width="52" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1iu6wkb_di" bpmnElement="Task_VollstaendigkeitPruefen">
-        <dc:Bounds x="230" y="590" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_17bn7yl_di" bpmnElement="Task_Absage">
-        <dc:Bounds x="1030" y="590" width="100" height="80" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_10q9mas_di" bpmnElement="Task_RpaVertragErstellen">
         <dc:Bounds x="1290" y="590" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1tyiwfz_di" bpmnElement="Task_VollstaendigkeitPruefen">
+        <dc:Bounds x="230" y="590" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_079fkff_di" bpmnElement="Task_Absage">
+        <dc:Bounds x="1030" y="590" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_1aebbes_di" bpmnElement="Flow_1aebbes">
         <di:waypoint x="260" y="218" />
