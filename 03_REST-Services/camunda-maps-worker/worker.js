@@ -3,7 +3,6 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-
 const client = new Client({
   baseUrl: process.env.CAMUNDA_BASE_URL,
   use: logger,
@@ -11,21 +10,14 @@ const client = new Client({
 });
 
 const API_KEY = process.env.ORS_API_KEY;
-
 const START_ADRESSE = process.env.CLEAN_NEXT_ADRESSE;
-
-const KOSTEN_PRO_KM = Number(
-  process.env.ANFAHRT_KOSTEN_PRO_KM
-);
+const KOSTEN_PRO_KM = Number(process.env.ANFAHRT_KOSTEN_PRO_KM);
 
 const PHOTON_URL = "https://api.heigit.org/photon/v1";
-
 const DIRECTIONS_URL =
   "https://api.heigit.org/openrouteservice/v2/directions/driving-car";
 
-
 async function adresseGeocodieren(adresse) {
-
   const url = new URL(`${PHOTON_URL}/api`);
 
   url.searchParams.set("q", adresse);
@@ -53,25 +45,16 @@ async function adresseGeocodieren(adresse) {
     );
   }
 
-  
-  const koordinaten = data.features[0].geometry.coordinates;
-
-  return koordinaten;
+  return data.features[0].geometry.coordinates;
 }
 
-
-
-
 async function routeBerechnen(startKoordinaten, zielKoordinaten) {
-
   const response = await fetch(DIRECTIONS_URL, {
     method: "POST",
-
     headers: {
       Authorization: API_KEY,
       "Content-Type": "application/json",
     },
-
     body: JSON.stringify({
       coordinates: [
         startKoordinaten,
@@ -96,42 +79,28 @@ async function routeBerechnen(startKoordinaten, zielKoordinaten) {
 
   const route = data.routes[0].summary;
 
-  
   const entfernungKm = route.distance / 1000;
-
-  
   const fahrzeitMinuten = route.duration / 60;
 
   return {
     entfernungKm: Math.round(entfernungKm * 100) / 100,
-
     fahrzeitMinuten: Math.round(fahrzeitMinuten),
   };
 }
 
-
-
-
 function anfahrtskostenBerechnen(entfernungKm) {
-
   const kosten = entfernungKm * KOSTEN_PRO_KM;
 
   return Math.round(kosten * 100) / 100;
 }
 
-
-
-
 client.subscribe(
   "maps_route_berechnen",
   async function ({ task, taskService }) {
-
     try {
-
       console.log("--------------------------------");
       console.log("Maps External Task gestartet.");
 
-   
       const kundenadresse = task.variables.get("gebaeudeadresse");
 
       if (!kundenadresse) {
@@ -149,20 +118,17 @@ client.subscribe(
       console.log("Startadresse:", START_ADRESSE);
       console.log("Kundenadresse:", kundenadresse);
 
-      
       const startKoordinaten =
         await adresseGeocodieren(START_ADRESSE);
 
       const zielKoordinaten =
         await adresseGeocodieren(kundenadresse);
 
-  
       const route = await routeBerechnen(
         startKoordinaten,
         zielKoordinaten
       );
 
-    
       const anfahrtskostenEuro =
         anfahrtskostenBerechnen(route.entfernungKm);
 
@@ -170,62 +136,31 @@ client.subscribe(
       console.log("Fahrzeit:", route.fahrzeitMinuten, "Minuten");
       console.log("Anfahrtskosten:", anfahrtskostenEuro, "Euro");
 
-     
       const variables = new Variables();
 
       variables.set("entfernungKm", route.entfernungKm);
       variables.set("fahrzeitMinuten", route.fahrzeitMinuten);
       variables.set("anfahrtskostenEuro", anfahrtskostenEuro);
 
-      
       await taskService.complete(task, variables);
 
       console.log("Maps External Task erfolgreich abgeschlossen.");
       console.log("--------------------------------");
-
     } catch (error) {
-
       console.error("Fehler beim Maps External Task:", error.message);
+
+      const retries = Math.max(0, (task.retries ?? 3) - 1);
 
       await taskService.handleFailure(task, {
         errorMessage: error.message,
         errorDetails: error.stack || "",
-        retries: 3,
+        retries,
         retryTimeout: 10000,
       });
-
     }
-
   }
 );
 
-
-
-
-const topics = [
-  "einsatzmitteilung-versenden",
-  "einsatzabschluss-melden",
-  "bodenreinigung-durchfuehren",
-  "nachreinigung-durchfuehren",
-];
-
-for (const topic of topics) {
-
-  client.subscribe(topic, async function ({ task, taskService }) {
-
-    console.log(
-      `Task abgeschlossen für Topic "${topic}" (ID: ${task.id})`
-    );
-
-    const vars = new Variables();
-
-    vars.set("testWorkerErledigt", true);
-
-    await taskService.complete(task, vars);
-
-  });
-
-}
 
 console.log("CleanNext External Task Worker gestartet.");
 console.log("Warte auf External Tasks...");
