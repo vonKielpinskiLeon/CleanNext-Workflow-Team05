@@ -1,0 +1,11 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+!03_REST-Services/.env.example
+
+# Dependencies
+node_modules/
+
+# macOS
+.DS_Store
