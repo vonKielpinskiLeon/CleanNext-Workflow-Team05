@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1j7jxig" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.52.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:collaboration id="Collaboration_0tijxz8">
+    <bpmn:extensionElements />
+    <bpmn:participant id="Participant_0ynx63w" name="CleanNext – Wertschöpfungsprozess" processRef="CleanNext_Wertschoepfung" />
+  </bpmn:collaboration>
+  <bpmn:process id="CleanNext_Wertschoepfung" name="Wertschöpfung (Durchführung)" isExecutable="true" camunda:historyTimeToLive="200">
+    <bpmn:laneSet id="LaneSet_0di2pmq">
+      <bpmn:lane id="Lane_15mjade" name="Reinigungskräfte">
+        <bpmn:flowNodeRef>Activity_1wcaj1z</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_0uklrb9" name="Roboteroperator">
+        <bpmn:flowNodeRef>Activity_152d0u3</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_11l3vri" name="Einsatzleiter">
+        <bpmn:flowNodeRef>Gateway_0vv2xxh</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0xkwdiv</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_15867mm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0bj4dhk</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_17clzn4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_04da4bv</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_10bibhs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1i52jkz</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1k87779</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_1ofmqxy</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1wlxlpe</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1qlfngi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_0d6q6dr</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0w9kyld</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_09s9o16</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1tu9fff</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1o1e4e2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0ubo4yx</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:inclusiveGateway id="Gateway_0vv2xxh" name="Welche Reinigungsleistung sind verbucht?">
+      <bpmn:incoming>Flow_1hx9nrm</bpmn:incoming>
+      <bpmn:outgoing>Flow_0vg7vd6</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1x33705</bpmn:outgoing>
+    </bpmn:inclusiveGateway>
+    <bpmn:inclusiveGateway id="Gateway_0xkwdiv">
+      <bpmn:incoming>Flow_1aphn4o</bpmn:incoming>
+      <bpmn:incoming>Flow_1n3de5v</bpmn:incoming>
+      <bpmn:outgoing>Flow_1wklxxr</bpmn:outgoing>
+    </bpmn:inclusiveGateway>
+    <bpmn:userTask id="Activity_15867mm" name="Reinigungsergebnis kontrollieren" camunda:formRef="reinigungsergebnis_kontrollieren" camunda:formRefBinding="deployment">
+      <bpmn:incoming>Flow_1wklxxr</bpmn:incoming>
+      <bpmn:incoming>Flow_04oq5xo</bpmn:incoming>
+      <bpmn:outgoing>Flow_0a00bc7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_0bj4dhk" name="Reinigung erfolgreich?" default="Flow_0u8k0c7">
+      <bpmn:incoming>Flow_0a00bc7</bpmn:incoming>
+      <bpmn:outgoing>Flow_0u8k0c7</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0va5ps4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_17clzn4">
+      <bpmn:incoming>Flow_0u8k0c7</bpmn:incoming>
+      <bpmn:outgoing>Flow_1xycgxa</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Activity_04da4bv" name="Nachbesserung veranlassen" camunda:formRef="nachbesserung_veranlassen" camunda:formRefBinding="deployment">
+      <bpmn:incoming>Flow_1xycgxa</bpmn:incoming>
+      <bpmn:outgoing>Flow_0a6ea66</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_10bibhs" name="Mängel dokumentieren" camunda:formRef="maengel_dokumentieren" camunda:formRefBinding="deployment">
+      <bpmn:incoming>Flow_0a6ea66</bpmn:incoming>
+      <bpmn:outgoing>Flow_16yd2nk</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_1i52jkz" name="Nachbesserung planen und beauftragen" camunda:formRef="nachbesserung_beauftragen" camunda:formRefBinding="deployment">
+      <bpmn:incoming>Flow_16yd2nk</bpmn:incoming>
+      <bpmn:outgoing>Flow_1g6xof4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Activity_1k87779" name="Abschlussbestätigung und Rechnung versenden" camunda:type="external" camunda:topic="cleannext-wert-abschlussbestaetigung-rechnung-versenden">
+      <bpmn:incoming>Flow_1g036kv</bpmn:incoming>
+      <bpmn:outgoing>Flow_0tylw07</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Event_1ofmqxy" name="Reinigungsaufrag abgeschlossen">
+      <bpmn:incoming>Flow_0tylw07</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="Activity_1wlxlpe" name="Nachbesserung dokumentieren" camunda:formRef="nachbesserung_dokumentieren" camunda:formRefBinding="deployment">
+      <bpmn:incoming>Flow_084psaa</bpmn:incoming>
+      <bpmn:outgoing>Flow_0nmukg6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_1qlfngi" name="Nachbesserung durchführen" camunda:formRef="nachbesserung_durchfuehren" camunda:formRefBinding="deployment">
+      <bpmn:incoming>Flow_1g6xof4</bpmn:incoming>
+      <bpmn:outgoing>Flow_084psaa</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:callActivity id="Activity_152d0u3" name="Robotereinsatz" calledElement="CleanNext_Robotereinsatz" camunda:calledElementBinding="deployment">
+      <bpmn:extensionElements>
+        <camunda:in variables="all" />
+        <camunda:out source="reinigungsergebnis" target="roboterTeilprozessErgebnis" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1x33705</bpmn:incoming>
+      <bpmn:outgoing>Flow_1n3de5v</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:startEvent id="Event_0d6q6dr" name="Reinigungsauftrag starten" camunda:formRef="wertschoepfung_start" camunda:formRefBinding="deployment">
+      <bpmn:outgoing>Flow_1pl3pfv</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Activity_0w9kyld" name="Auftragsdaten prüfen" camunda:formRef="auftragsdaten_pruefen" camunda:formRefBinding="deployment">
+      <bpmn:extensionElements />
+      <bpmn:incoming>Flow_1pl3pfv</bpmn:incoming>
+      <bpmn:outgoing>Flow_1l05ukv</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_09s9o16" name="Personal- und Robotereinsatz planen" camunda:formRef="einsatz_planen" camunda:formRefBinding="deployment">
+      <bpmn:incoming>Flow_1l05ukv</bpmn:incoming>
+      <bpmn:outgoing>Flow_01cogxu</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Activity_1tu9fff" name="Gebuchte Leistungen auswerten" camunda:type="external" camunda:topic="cleannext-wert-leistungen-normalisieren">
+      <bpmn:incoming>Flow_01cogxu</bpmn:incoming>
+      <bpmn:outgoing>Flow_1hx9nrm</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:subProcess id="Activity_1wcaj1z" name="Personaleinsatz">
+      <bpmn:incoming>Flow_0vg7vd6</bpmn:incoming>
+      <bpmn:outgoing>Flow_1aphn4o</bpmn:outgoing>
+      <bpmn:startEvent id="Event_1kd32kj" name="Personaleinsatz starten">
+        <bpmn:outgoing>Flow_0umizzv</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:sequenceFlow id="Flow_0te6b46" sourceRef="Activity_08lgv4z" targetRef="Activity_04lenfu" />
+      <bpmn:sequenceFlow id="Flow_1gbng2o" sourceRef="Activity_04lenfu" targetRef="Activity_1grsim2" />
+      <bpmn:sequenceFlow id="Flow_19eirnb" sourceRef="Activity_1grsim2" targetRef="Activity_16bd7e1" />
+      <bpmn:sequenceFlow id="Flow_1jtvi1s" sourceRef="Activity_16bd7e1" targetRef="Activity_1a60qpl" />
+      <bpmn:endEvent id="Event_1388yz6" name="Personaleinsatz melden">
+        <bpmn:incoming>Flow_0wrvj71</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_0wrvj71" sourceRef="Activity_1a60qpl" targetRef="Event_1388yz6" />
+      <bpmn:sendTask id="Activity_08lgv4z" name="Einsatzmitteilungen an Reinigungskräfte versenden" camunda:type="external" camunda:topic="cleannext-wert-einsatzmitteilung-versenden">
+        <bpmn:incoming>Flow_1g332dq</bpmn:incoming>
+        <bpmn:outgoing>Flow_0te6b46</bpmn:outgoing>
+      </bpmn:sendTask>
+      <bpmn:userTask id="Activity_04lenfu" name="Einsatz vor Ort bestätigen" camunda:formRef="einsatz_vor_ort_bestaetigen" camunda:formRefBinding="deployment">
+        <bpmn:incoming>Flow_0te6b46</bpmn:incoming>
+        <bpmn:outgoing>Flow_1gbng2o</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="Activity_1grsim2" name="Manuelle Reinigungsarbeiten durchführen" camunda:formRef="manuelle_reinigungsarbeiten" camunda:formRefBinding="deployment">
+        <bpmn:incoming>Flow_1gbng2o</bpmn:incoming>
+        <bpmn:outgoing>Flow_19eirnb</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="Activity_16bd7e1" name="Reinigungsergebnis dokumentieren" camunda:formRef="reinigungsergebnis_personal" camunda:formRefBinding="deployment">
+        <bpmn:incoming>Flow_19eirnb</bpmn:incoming>
+        <bpmn:outgoing>Flow_1jtvi1s</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:sendTask id="Activity_1a60qpl" name="Abschluss an Einsatzleiter melden" camunda:type="external" camunda:topic="cleannext-wert-einsatzabschluss-melden">
+        <bpmn:incoming>Flow_1jtvi1s</bpmn:incoming>
+        <bpmn:outgoing>Flow_0wrvj71</bpmn:outgoing>
+      </bpmn:sendTask>
+      <bpmn:sequenceFlow id="Flow_0umizzv" sourceRef="Event_1kd32kj" targetRef="Activity_057y4zz" />
+      <bpmn:userTask id="Activity_057y4zz" name="Reinigungskräfte einplanen" camunda:formRef="reinigungskraefte_einplanen" camunda:formRefBinding="deployment">
+        <bpmn:incoming>Flow_0umizzv</bpmn:incoming>
+        <bpmn:outgoing>Flow_1g332dq</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:sequenceFlow id="Flow_1g332dq" sourceRef="Activity_057y4zz" targetRef="Activity_08lgv4z" />
+    </bpmn:subProcess>
+    <bpmn:userTask id="Activity_1o1e4e2" name="Auftrag als abgeschlossen markieren" camunda:formRef="auftrag_abschliessen" camunda:formRefBinding="deployment">
+      <bpmn:incoming>Flow_0va5ps4</bpmn:incoming>
+      <bpmn:outgoing>Flow_1g036kv</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Activity_0ubo4yx" name="Nachbesserungsergebnis prüfen" camunda:type="external" camunda:topic="cleannext-wert-nachbesserung-ergebnis-pruefen">
+      <bpmn:incoming>Flow_0nmukg6</bpmn:incoming>
+      <bpmn:outgoing>Flow_04oq5xo</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_1hx9nrm" sourceRef="Activity_1tu9fff" targetRef="Gateway_0vv2xxh" />
+    <bpmn:sequenceFlow id="Flow_0vg7vd6" sourceRef="Gateway_0vv2xxh" targetRef="Activity_1wcaj1z">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${personalGebucht}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1x33705" sourceRef="Gateway_0vv2xxh" targetRef="Activity_152d0u3">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${bodenGebucht}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1aphn4o" sourceRef="Activity_1wcaj1z" targetRef="Gateway_0xkwdiv" />
+    <bpmn:sequenceFlow id="Flow_1n3de5v" sourceRef="Activity_152d0u3" targetRef="Gateway_0xkwdiv" />
+    <bpmn:sequenceFlow id="Flow_1wklxxr" sourceRef="Gateway_0xkwdiv" targetRef="Activity_15867mm" />
+    <bpmn:sequenceFlow id="Flow_04oq5xo" sourceRef="Activity_0ubo4yx" targetRef="Activity_15867mm" />
+    <bpmn:sequenceFlow id="Flow_0a00bc7" sourceRef="Activity_15867mm" targetRef="Gateway_0bj4dhk" />
+    <bpmn:sequenceFlow id="Flow_0u8k0c7" name="Nein" sourceRef="Gateway_0bj4dhk" targetRef="Gateway_17clzn4" />
+    <bpmn:sequenceFlow id="Flow_0va5ps4" name="Ja" sourceRef="Gateway_0bj4dhk" targetRef="Activity_1o1e4e2">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${(!execution.getVariable('bodenGebucht') || execution.getVariable('roboterreinigungStatus') == 'abgeschlossen') &amp;&amp; (!execution.getVariable('personalGebucht') || execution.getVariable('personalreinigungStatus') == 'abgeschlossen')}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1xycgxa" sourceRef="Gateway_17clzn4" targetRef="Activity_04da4bv" />
+    <bpmn:sequenceFlow id="Flow_0a6ea66" sourceRef="Activity_04da4bv" targetRef="Activity_10bibhs" />
+    <bpmn:sequenceFlow id="Flow_16yd2nk" sourceRef="Activity_10bibhs" targetRef="Activity_1i52jkz" />
+    <bpmn:sequenceFlow id="Flow_1g6xof4" sourceRef="Activity_1i52jkz" targetRef="Activity_1qlfngi" />
+    <bpmn:sequenceFlow id="Flow_1g036kv" sourceRef="Activity_1o1e4e2" targetRef="Activity_1k87779" />
+    <bpmn:sequenceFlow id="Flow_0tylw07" sourceRef="Activity_1k87779" targetRef="Event_1ofmqxy" />
+    <bpmn:sequenceFlow id="Flow_084psaa" sourceRef="Activity_1qlfngi" targetRef="Activity_1wlxlpe" />
+    <bpmn:sequenceFlow id="Flow_0nmukg6" sourceRef="Activity_1wlxlpe" targetRef="Activity_0ubo4yx" />
+    <bpmn:sequenceFlow id="Flow_1pl3pfv" sourceRef="Event_0d6q6dr" targetRef="Activity_0w9kyld" />
+    <bpmn:sequenceFlow id="Flow_1l05ukv" sourceRef="Activity_0w9kyld" targetRef="Activity_09s9o16" />
+    <bpmn:sequenceFlow id="Flow_01cogxu" sourceRef="Activity_09s9o16" targetRef="Activity_1tu9fff" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_0tijxz8">
+      <bpmndi:BPMNShape id="Participant_0ynx63w_di" bpmnElement="Participant_0ynx63w" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="2680" height="1310" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_15mjade_di" bpmnElement="Lane_15mjade" isHorizontal="true">
+        <dc:Bounds x="190" y="560" width="2650" height="410" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0uklrb9_di" bpmnElement="Lane_0uklrb9" isHorizontal="true">
+        <dc:Bounds x="190" y="970" width="2650" height="420" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_11l3vri_di" bpmnElement="Lane_11l3vri" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="2650" height="480" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0ye4uih_di" bpmnElement="Gateway_0vv2xxh">
+        <dc:Bounds x="765" y="275" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="696" y="210" width="87" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_02665j6_di" bpmnElement="Gateway_0xkwdiv">
+        <dc:Bounds x="1035" y="275" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_17j1eay_di" bpmnElement="Activity_15867mm">
+        <dc:Bounds x="1160" y="260" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0bj4dhk_di" bpmnElement="Gateway_0bj4dhk" isMarkerVisible="true">
+        <dc:Bounds x="1345" y="275" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1341" y="335" width="58" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_17clzn4_di" bpmnElement="Gateway_17clzn4" isMarkerVisible="true">
+        <dc:Bounds x="1465" y="275" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1vejfuz_di" bpmnElement="Activity_04da4bv">
+        <dc:Bounds x="1590" y="260" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_126qaxv_di" bpmnElement="Activity_10bibhs">
+        <dc:Bounds x="1870" y="260" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1aert2l_di" bpmnElement="Activity_1i52jkz">
+        <dc:Bounds x="2130" y="260" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1gf02wd_di" bpmnElement="Activity_1k87779">
+        <dc:Bounds x="2520" y="120" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1ofmqxy_di" bpmnElement="Event_1ofmqxy">
+        <dc:Bounds x="2772" y="142" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2746" y="186" width="87" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_10bnnj9_di" bpmnElement="Activity_1wlxlpe">
+        <dc:Bounds x="2520" y="260" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_104mxp2_di" bpmnElement="Activity_1qlfngi">
+        <dc:Bounds x="2320" y="260" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_152d0u3_di" bpmnElement="Activity_152d0u3">
+        <dc:Bounds x="880" y="1120" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0d6q6dr_di" bpmnElement="Event_0d6q6dr">
+        <dc:Bounds x="242" y="282" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="215" y="325" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0zenfjj_di" bpmnElement="Activity_0w9kyld">
+        <dc:Bounds x="350" y="260" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1egco5l_di" bpmnElement="Activity_09s9o16">
+        <dc:Bounds x="480" y="260" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1clp68n_di" bpmnElement="Activity_1tu9fff">
+        <dc:Bounds x="620" y="260" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1arqb8z_di" bpmnElement="Activity_1o1e4e2">
+        <dc:Bounds x="1320" y="120" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1riley0_di" bpmnElement="Activity_0ubo4yx">
+        <dc:Bounds x="2520" y="420" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1uw6jt3_di" bpmnElement="Activity_1wcaj1z">
+        <dc:Bounds x="880" y="720" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1hx9nrm_di" bpmnElement="Flow_1hx9nrm">
+        <di:waypoint x="720" y="300" />
+        <di:waypoint x="765" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0vg7vd6_di" bpmnElement="Flow_0vg7vd6">
+        <di:waypoint x="790" y="275" />
+        <di:waypoint x="790" y="170" />
+        <di:waypoint x="910" y="170" />
+        <di:waypoint x="910" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1x33705_di" bpmnElement="Flow_1x33705">
+        <di:waypoint x="790" y="325" />
+        <di:waypoint x="790" y="1160" />
+        <di:waypoint x="880" y="1160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1aphn4o_di" bpmnElement="Flow_1aphn4o">
+        <di:waypoint x="950" y="720" />
+        <di:waypoint x="950" y="170" />
+        <di:waypoint x="1060" y="170" />
+        <di:waypoint x="1060" y="275" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1n3de5v_di" bpmnElement="Flow_1n3de5v">
+        <di:waypoint x="980" y="1160" />
+        <di:waypoint x="1060" y="1160" />
+        <di:waypoint x="1060" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1wklxxr_di" bpmnElement="Flow_1wklxxr">
+        <di:waypoint x="1085" y="300" />
+        <di:waypoint x="1160" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_04oq5xo_di" bpmnElement="Flow_04oq5xo">
+        <di:waypoint x="2520" y="460" />
+        <di:waypoint x="1210" y="460" />
+        <di:waypoint x="1210" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0a00bc7_di" bpmnElement="Flow_0a00bc7">
+        <di:waypoint x="1260" y="300" />
+        <di:waypoint x="1345" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0u8k0c7_di" bpmnElement="Flow_0u8k0c7">
+        <di:waypoint x="1395" y="300" />
+        <di:waypoint x="1465" y="300" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1419" y="282" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0va5ps4_di" bpmnElement="Flow_0va5ps4">
+        <di:waypoint x="1370" y="275" />
+        <di:waypoint x="1370" y="200" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1379" y="235" width="12" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1xycgxa_di" bpmnElement="Flow_1xycgxa">
+        <di:waypoint x="1515" y="300" />
+        <di:waypoint x="1590" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0a6ea66_di" bpmnElement="Flow_0a6ea66">
+        <di:waypoint x="1690" y="300" />
+        <di:waypoint x="1870" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_16yd2nk_di" bpmnElement="Flow_16yd2nk">
+        <di:waypoint x="1970" y="300" />
+        <di:waypoint x="2130" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1g6xof4_di" bpmnElement="Flow_1g6xof4">
+        <di:waypoint x="2230" y="300" />
+        <di:waypoint x="2320" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1g036kv_di" bpmnElement="Flow_1g036kv">
+        <di:waypoint x="1420" y="160" />
+        <di:waypoint x="2520" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0tylw07_di" bpmnElement="Flow_0tylw07">
+        <di:waypoint x="2620" y="160" />
+        <di:waypoint x="2772" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_084psaa_di" bpmnElement="Flow_084psaa">
+        <di:waypoint x="2420" y="300" />
+        <di:waypoint x="2520" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0nmukg6_di" bpmnElement="Flow_0nmukg6">
+        <di:waypoint x="2570" y="340" />
+        <di:waypoint x="2570" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1pl3pfv_di" bpmnElement="Flow_1pl3pfv">
+        <di:waypoint x="278" y="300" />
+        <di:waypoint x="350" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1l05ukv_di" bpmnElement="Flow_1l05ukv">
+        <di:waypoint x="450" y="300" />
+        <di:waypoint x="480" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_01cogxu_di" bpmnElement="Flow_01cogxu">
+        <di:waypoint x="580" y="300" />
+        <di:waypoint x="620" y="300" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_0zp01h6">
+    <bpmndi:BPMNPlane id="BPMNPlane_1tcoi6v" bpmnElement="Activity_1wcaj1z">
+      <bpmndi:BPMNShape id="Event_1kd32kj_di" bpmnElement="Event_1kd32kj">
+        <dc:Bounds x="172" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="151" y="145" width="79" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1388yz6_di" bpmnElement="Event_1388yz6">
+        <dc:Bounds x="1252" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1231" y="145" width="79" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0v6nncm_di" bpmnElement="Activity_08lgv4z">
+        <dc:Bounds x="440" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0uay0hb_di" bpmnElement="Activity_04lenfu">
+        <dc:Bounds x="610" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1wuwefw_di" bpmnElement="Activity_1grsim2">
+        <dc:Bounds x="770" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0ud2ang_di" bpmnElement="Activity_16bd7e1">
+        <dc:Bounds x="930" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_04oqpdr_di" bpmnElement="Activity_1a60qpl">
+        <dc:Bounds x="1090" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_11ixo4y_di" bpmnElement="Activity_057y4zz">
+        <dc:Bounds x="260" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0te6b46_di" bpmnElement="Flow_0te6b46">
+        <di:waypoint x="540" y="120" />
+        <di:waypoint x="610" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1gbng2o_di" bpmnElement="Flow_1gbng2o">
+        <di:waypoint x="710" y="120" />
+        <di:waypoint x="770" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_19eirnb_di" bpmnElement="Flow_19eirnb">
+        <di:waypoint x="870" y="120" />
+        <di:waypoint x="930" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1jtvi1s_di" bpmnElement="Flow_1jtvi1s">
+        <di:waypoint x="1030" y="120" />
+        <di:waypoint x="1090" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0wrvj71_di" bpmnElement="Flow_0wrvj71">
+        <di:waypoint x="1190" y="120" />
+        <di:waypoint x="1252" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0umizzv_di" bpmnElement="Flow_0umizzv">
+        <di:waypoint x="208" y="120" />
+        <di:waypoint x="260" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1g332dq_di" bpmnElement="Flow_1g332dq">
+        <di:waypoint x="360" y="120" />
+        <di:waypoint x="440" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
